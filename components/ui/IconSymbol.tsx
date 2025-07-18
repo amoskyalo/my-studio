@@ -22,6 +22,11 @@ const MAPPING = {
     'message.fill': 'message',
     'person.fill': 'person',
     'newspaper.fill': 'newspaper',
+    'bell.fill': 'notifications',
+    'person.2': 'people-outline',
+    calendar: 'calendar-today',
+    eye: 'remove-red-eye',
+    magnifyingglass: 'search',
 } as IconMapping;
 
 /**
