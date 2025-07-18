@@ -24,6 +24,7 @@ const MAPPING = {
     'newspaper.fill': 'newspaper',
     'bell.fill': 'notifications',
     'person.2': 'people-outline',
+    'square.and.arrow.up': 'square',
     calendar: 'calendar-today',
     eye: 'remove-red-eye',
     magnifyingglass: 'search',

@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     },
     link: {
         lineHeight: 30,
-        fontSize: 16,
+        fontSize: 14,
         color: '#0a7ea4',
     },
 });

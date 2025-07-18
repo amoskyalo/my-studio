@@ -1,3 +1,4 @@
+import { IconSymbol } from '@/components/ui/IconSymbol';
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
@@ -21,7 +22,16 @@ export default function RootLayout() {
         <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
             <Stack>
                 <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-                <Stack.Screen name="details" />
+                <Stack.Screen
+                    name="details/[id]"
+                    options={{
+                        headerTitleStyle: {
+                            color: 'transparent',
+                        },
+                        headerBackTitle: 'Back',
+                        headerRight: () => <IconSymbol name="square.and.arrow.up" size={28} color="#2196F3" />,
+                    }}
+                />
                 <Stack.Screen name="+not-found" />
             </Stack>
             <StatusBar style="auto" />

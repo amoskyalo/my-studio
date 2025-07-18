@@ -32,7 +32,7 @@ export default function HomeScreen() {
                         }}
                         key={journey.id}
                     >
-                        <Link href={{ pathname: '/details' as any }}>
+                        <Link href={{ pathname: '/details/[id]' as any, params: { id: journey.id } }}>
                             <View style={{ width: '100%' }}>
                                 <Image
                                     source={journey.cover_image}
