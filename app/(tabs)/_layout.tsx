@@ -57,6 +57,7 @@ export default function TabLayout() {
                 name="create"
                 options={{
                     title: 'Create',
+                    headerShown: false,
                     tabBarIcon: ({ color }) => <IconSymbol size={28} name="plus.square.fill" color={color} />,
                 }}
             />
