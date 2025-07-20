@@ -5,21 +5,21 @@ import { useThemeColor } from '@/hooks/useThemeColor';
 export type ThemedTextProps = TextProps & {
     lightColor?: string;
     darkColor?: string;
-    type?: 'default' | 'title' | 'defaultSemiBold' | 'subtitle' | 'link';
+    type?: 'title' | 'subtitle' | 'link' | 'caption' | 'body1' | 'body2';
 };
 
-export function ThemedText({ style, lightColor, darkColor, type = 'default', ...rest }: ThemedTextProps) {
+export function ThemedText({ style, lightColor, darkColor, type = 'body2', ...rest }: ThemedTextProps) {
     const color = useThemeColor({ light: lightColor, dark: darkColor }, 'text');
 
     return (
         <Text
             style={[
                 { color },
-                type === 'default' ? styles.default : undefined,
                 type === 'title' ? styles.title : undefined,
-                type === 'defaultSemiBold' ? styles.defaultSemiBold : undefined,
                 type === 'subtitle' ? styles.subtitle : undefined,
                 type === 'link' ? styles.link : undefined,
+                type === 'body1' ? styles.body1 : undefined,
+                type === 'body2' ? styles.body2 : undefined,
                 style,
             ]}
             {...rest}
@@ -34,17 +34,16 @@ const styles = StyleSheet.create({
         lineHeight: 32,
     },
     subtitle: {
-        fontSize: 20,
+        fontSize: 18,
         fontWeight: 'bold',
     },
-    default: {
+    body1: {
         fontSize: 16,
         lineHeight: 24,
     },
-    defaultSemiBold: {
-        fontSize: 16,
-        lineHeight: 24,
-        fontWeight: '600',
+    body2: {
+        fontSize: 14,
+        lineHeight: 20,
     },
     caption: {
         fontSize: 12,
@@ -52,7 +51,7 @@ const styles = StyleSheet.create({
     },
     link: {
         lineHeight: 30,
-        fontSize: 16,
+        fontSize: 14,
         color: '#0a7ea4',
     },
 });

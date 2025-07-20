@@ -3,12 +3,15 @@ import { IconSymbol } from '@/components/ui/IconSymbol';
 import TabBarBackground from '@/components/ui/TabBarBackground';
 import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
+import { useThemeColor } from '@/hooks/useThemeColor';
 import { Tabs } from 'expo-router';
 import React from 'react';
 import { Platform } from 'react-native';
 
 export default function TabLayout() {
     const colorScheme = useColorScheme();
+    const backgroundColor = useThemeColor({}, 'background');
+    const color = useThemeColor({}, 'text');
 
     return (
         <Tabs
@@ -27,15 +30,20 @@ export default function TabLayout() {
             <Tabs.Screen
                 name="index"
                 options={{
-                    title: 'Home',
+                    title: 'Explore',
+                    headerTitleAlign: 'left',
                     tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-                }}
-            />
-            <Tabs.Screen
-                name="create"
-                options={{
-                    title: 'Create',
-                    tabBarIcon: ({ color }) => <IconSymbol size={28} name="plus.square.fill" color={color} />,
+                    headerRight: () => <IconSymbol name="bell.fill" size={24} color={color} />,
+                    headerRightContainerStyle: {
+                        paddingRight: 8,
+                    },
+                    headerShadowVisible: false,
+                    headerTitleStyle: {
+                        fontSize: 30,
+                    },
+                    headerStyle: {
+                        backgroundColor: backgroundColor,
+                    },
                 }}
             />
             <Tabs.Screen
@@ -43,6 +51,13 @@ export default function TabLayout() {
                 options={{
                     title: 'News',
                     tabBarIcon: ({ color }) => <IconSymbol size={28} name="newspaper.fill" color={color} />,
+                }}
+            />
+            <Tabs.Screen
+                name="create"
+                options={{
+                    title: 'Create',
+                    tabBarIcon: ({ color }) => <IconSymbol size={28} name="plus.square.fill" color={color} />,
                 }}
             />
             <Tabs.Screen
