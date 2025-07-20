@@ -6,6 +6,19 @@
 const tintColorLight = '#2196F3';
 const tintColorDark = '#fff';
 
+export const buttonColors = {
+    primary: {
+        main: '#1976d2',
+        light: '#42a5f5',
+        dark: '#1565c0',
+    },
+    secondary: {
+        main: '#ed6c02',
+        light: '#ff9800',
+        dark: '#e65100',
+    },
+};
+
 export const Colors = {
     light: {
         text: '#11181C',

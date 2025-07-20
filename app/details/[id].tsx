@@ -1,3 +1,4 @@
+import Button from '@/components/Button';
 import { ExternalLink } from '@/components/ExternalLink';
 import { ThemedScrollView } from '@/components/ThemedScrollView';
 import { ThemedText } from '@/components/ThemedText';
@@ -15,17 +16,45 @@ export default function DetailsScreen() {
 
     return (
         <ThemedScrollView style={styles.container}>
-            <View style={styles.header}>
+            <View style={[styles.header, { borderColor: color, borderBottomWidth: 1, paddingBottom: 16 }]}>
                 <View>
                     <ThemedText type="subtitle" style={{ fontSize: 20 }}>
                         {journey?.title}
                     </ThemedText>
-                    {/* <ThemedText type='caption'>@ {journey?.user}</ThemedText> */}
+                    <ThemedText type="body1" style={{ opacity: 0.9, marginTop: 8 }}>
+                        {journey?.description}
+                    </ThemedText>
                 </View>
-            </View>
 
-            <View style={[styles.header, { borderBottomWidth: 0, borderBottomColor: color, paddingBottom: 16 }]}>
-                <ThemedText type="body1">{journey?.description}</ThemedText>
+                <View style={[styles.flexRow, { marginTop: 16, justifyContent: 'space-between' }]}>
+                    <View style={[styles.flexRow, { gap: 16 }]}>
+                        <View>
+                            <Button
+                                variant="contained"
+                                color="secondary"
+                                startIcon={<IconSymbol name="heart" size={18} color="#fff" />}
+                            >
+                                Donate
+                            </Button>
+                        </View>
+                        <View>
+                            <Button
+                                variant="outlined"
+                                color="secondary"
+                                startIcon={<IconSymbol name="eye" size={20} color="#ff9800" />}
+                            >
+                                Watch {journey?.watches}
+                            </Button>
+                        </View>
+                    </View>
+
+                    <View style={{ borderWidth: 2, borderColor: color, borderRadius: 25 }}>
+                        <Image
+                            source="https://avatars.githubusercontent.com/u/91586973?s=400&u=1d8f7eb2b3502861f5e9f7abb123951301602fa5&v=4"
+                            style={{ width: 40, height: 40, borderRadius: 25 }}
+                        />
+                    </View>
+                </View>
             </View>
 
             <View style={[styles.header, { display: 'flex', flexDirection: 'column', gap: 24 }]}>
