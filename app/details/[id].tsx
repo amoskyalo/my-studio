@@ -48,10 +48,10 @@ export default function DetailsScreen() {
                         </View>
                     </View>
 
-                    <View style={{ borderWidth: 2, borderColor: color, borderRadius: 25 }}>
+                    <View style={{ borderWidth: 4, borderColor: color, borderRadius: 25 }}>
                         <Image
                             source="https://avatars.githubusercontent.com/u/91586973?s=400&u=1d8f7eb2b3502861f5e9f7abb123951301602fa5&v=4"
-                            style={{ width: 40, height: 40, borderRadius: 25 }}
+                            style={{ width: 38, height: 38, borderRadius: 25 }}
                         />
                     </View>
                 </View>

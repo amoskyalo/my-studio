@@ -21,6 +21,18 @@ export default function HomeScreen() {
                 </View>
             </View>
 
+            {/* <FlatList
+                data={['All', 'Tech', 'Podcast', 'Art', 'Music']}
+                horizontal
+                renderItem={({ item }) => (
+                    <View style={{ marginRight: 8 }}>
+                        <Button variant="outlined" color="secondary">
+                            {item}
+                        </Button>
+                    </View>
+                )}
+            /> */}
+
             <View style={{ paddingHorizontal: 16 }}>
                 {journeys.map((journey, index) => (
                     <View

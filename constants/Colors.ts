@@ -3,8 +3,8 @@
  * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
  */
 
-const tintColorLight = '#2196F3';
-const tintColorDark = '#fff';
+const tintColorLight = '#ed6c02';
+const tintColorDark = '#ed6c02';
 
 export const buttonColors = {
     primary: {

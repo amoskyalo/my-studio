@@ -98,9 +98,8 @@ export default function Button(props: Readonly<ButtonProps>) {
 
 const styles = StyleSheet.create({
     buttonContainer: {
-       
         paddingHorizontal: 16,
-        borderRadius: 6,
+        borderRadius: 25,
         alignItems: 'center',
         justifyContent: 'center',
         minHeight: 36,
