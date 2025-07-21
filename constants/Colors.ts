@@ -28,6 +28,7 @@ export const Colors = {
         tabIconDefault: '#687076',
         tabIconSelected: tintColorLight,
         divider: 'rgba(0, 0, 0, 0.2)',
+        textDisabledColor: 'rgba(0, 0, 0, 0.5)',
     },
     dark: {
         text: '#ECEDEE',
@@ -37,5 +38,6 @@ export const Colors = {
         tabIconDefault: '#9BA1A6',
         tabIconSelected: tintColorDark,
         divider: 'rgba(255, 255, 255, 0.2)',
+        textDisabledColor: 'rgba(255, 255, 255, 0.5)',
     },
 };

@@ -39,7 +39,7 @@ export default function TabLayout() {
                     },
                     headerShadowVisible: false,
                     headerTitleStyle: {
-                        fontSize: 30,
+                        fontSize: 24,
                     },
                     headerStyle: {
                         backgroundColor: backgroundColor,
@@ -47,10 +47,22 @@ export default function TabLayout() {
                 }}
             />
             <Tabs.Screen
-                name="news"
+                name="community"
                 options={{
-                    title: 'News',
-                    tabBarIcon: ({ color }) => <IconSymbol size={28} name="newspaper.fill" color={color} />,
+                    title: 'Community',
+                    headerTitleAlign: 'left',
+                    headerShadowVisible: false,
+                    headerStyle: {
+                        backgroundColor: backgroundColor,
+                    },
+                    headerTitleStyle: {
+                        fontSize: 24,
+                    },
+                    tabBarIcon: ({ color }) => <IconSymbol size={34} name="person.3.fill" color={color} />,
+                    headerRight: () => <IconSymbol name="magnifyingglass" size={24} color={color} />,
+                    headerRightContainerStyle: {
+                        paddingRight: 16,
+                    },
                 }}
             />
             <Tabs.Screen
