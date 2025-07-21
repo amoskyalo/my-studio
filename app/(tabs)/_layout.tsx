@@ -35,7 +35,7 @@ export default function TabLayout() {
                     tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
                     headerRight: () => <IconSymbol name="bell.fill" size={24} color={color} />,
                     headerRightContainerStyle: {
-                        paddingRight: 8,
+                        paddingRight: 16,
                     },
                     headerShadowVisible: false,
                     headerTitleStyle: {
@@ -57,6 +57,7 @@ export default function TabLayout() {
                 name="create"
                 options={{
                     title: 'Create',
+                    headerShown: false,
                     tabBarIcon: ({ color }) => <IconSymbol size={28} name="plus.square.fill" color={color} />,
                 }}
             />

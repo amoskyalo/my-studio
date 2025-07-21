@@ -7,10 +7,11 @@ type ButtonProps = PressableProps & {
     color?: 'primary' | 'secondary';
     variant?: 'contained' | 'outlined';
     startIcon?: React.ReactNode;
+    buttonHeight?: number;
 };
 
 export default function Button(props: Readonly<ButtonProps>) {
-    const { children, color = 'primary', variant = 'contained', startIcon, ...rest } = props;
+    const { children, color = 'primary', variant = 'contained', startIcon, buttonHeight = 36, ...rest } = props;
     const animatedValue = new Animated.Value(0);
 
     const handlePressIn = () => {
@@ -38,7 +39,7 @@ export default function Button(props: Readonly<ButtonProps>) {
                 outputRange: [buttonColors[color].main, buttonColors[color].dark],
             });
 
-            return [...baseStyle, styles.contained, { backgroundColor, paddingVertical: 8 }];
+            return [...baseStyle, styles.contained, { backgroundColor, paddingVertical: 8, minHeight: buttonHeight }];
         } else {
             const borderColor = animatedValue.interpolate({
                 inputRange: [0, 1],
@@ -57,6 +58,7 @@ export default function Button(props: Readonly<ButtonProps>) {
                     borderColor,
                     backgroundColor,
                     paddingVertical: 7,
+                    minHeight: buttonHeight,
                 },
             ];
         }
@@ -99,10 +101,10 @@ export default function Button(props: Readonly<ButtonProps>) {
 const styles = StyleSheet.create({
     buttonContainer: {
         paddingHorizontal: 16,
-        borderRadius: 25,
+        borderRadius: 8,
         alignItems: 'center',
         justifyContent: 'center',
-        minHeight: 36,
+
         flex: 1,
         width: '100%',
     },
@@ -130,10 +132,10 @@ const styles = StyleSheet.create({
     },
     containedText: {
         color: '#ffffff',
-        fontSize: 14,
+        fontSize: 16,
     },
     outlinedText: {
-        fontSize: 14,
+        fontSize: 16,
     },
     containedIcon: {
         // Icon inherits white color for contained buttons
