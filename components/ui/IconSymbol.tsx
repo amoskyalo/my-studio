@@ -26,6 +26,7 @@ const MAPPING = {
     'person.2': 'people-outline',
     'square.and.arrow.up': 'square',
     'heart': 'favorite-outline',
+    'chevron.down': 'keyboard-arrow-down',
     calendar: 'calendar-today',
     eye: 'remove-red-eye',
     magnifyingglass: 'search',

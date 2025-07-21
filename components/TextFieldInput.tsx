@@ -138,7 +138,7 @@ const TextField: React.FC<TextFieldProps> = ({
 const styles = StyleSheet.create({
     container: {
         position: 'relative',
-        minHeight: 56,
+        minHeight: 54,
         justifyContent: 'center',
         marginTop: 8,
     },

@@ -60,7 +60,7 @@ export default function DetailsScreen() {
             <View style={[styles.header, { display: 'flex', flexDirection: 'column', gap: 24 }]}>
                 {journey?.progress.map(({ date, title, description, items }, index) => (
                     <View style={{ paddingLeft: 24, position: 'relative' }} key={title}>
-                        <ThemedText type="subtitle" style={{ fontWeight: 'semibold' }}>
+                        <ThemedText type="subtitle" style={{ fontWeight: 'semibold', fontSize: 18 }}>
                             {title}
                         </ThemedText>
                         <View style={[styles.flexRow, { marginTop: 8, gap: 4 }]}>
@@ -70,24 +70,19 @@ export default function DetailsScreen() {
                             </ThemedText>
                         </View>
 
-                        <View style={{ marginTop: 16 }}>
+                        <View style={{ marginTop: 8 }}>
                             <ThemedText type="body2">{description}</ThemedText>
                         </View>
 
-                        <View style={{ marginTop: 16 }}>
-                            <ThemedText type="body1" style={{ fontWeight: 'semibold' }}>
-                                Items Added:
-                            </ThemedText>
-                            <View style={{ marginTop: 4 }}>
-                                {items.map(({ name, link, store }) => (
-                                    <View key={name} style={[styles.flexRow, { justifyContent: 'space-between' }]}>
-                                        <ThemedText type="body2">{name}</ThemedText>
-                                        <ThemedText type="link">
-                                            <ExternalLink href={link as any}>{store}</ExternalLink>
-                                        </ThemedText>
-                                    </View>
-                                ))}
-                            </View>
+                        <View style={{ marginTop: 8 }}>
+                            {items.map(({ name, link, store }) => (
+                                <View key={name} style={[styles.flexRow, { justifyContent: 'space-between' }]}>
+                                    <ThemedText type="body2">{name}</ThemedText>
+                                    <ThemedText type="link">
+                                        <ExternalLink href={link as any}>{store}</ExternalLink>
+                                    </ThemedText>
+                                </View>
+                            ))}
                         </View>
 
                         <FlatList

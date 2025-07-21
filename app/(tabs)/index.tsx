@@ -17,7 +17,7 @@ export default function HomeScreen() {
             <View style={{ paddingHorizontal: 16, backgroundColor, paddingVertical: 8 }}>
                 <View style={[styles.header, styles.flexRow, { borderColor: dividerColor }]}>
                     {/* <IconSymbol name="magnifyingglass" size={20} color={dividerColor} /> */}
-                    <TextInput placeholder="Search" style={styles.input} />
+                    <TextInput placeholder="Search..." style={styles.input} />
                 </View>
             </View>
 
@@ -76,7 +76,7 @@ export default function HomeScreen() {
                                 </View>
 
                                 <View style={{ marginTop: 6 }}>
-                                    <ThemedText type="body2" style={{ opacity: 0.9 }} numberOfLines={2}>
+                                    <ThemedText type="body1" style={{ opacity: 0.9 }} numberOfLines={2}>
                                         {journey.description}
                                     </ThemedText>
                                 </View>
@@ -115,13 +115,13 @@ const styles = StyleSheet.create({
 
     header: {
         borderWidth: 1,
-        borderRadius: 25,
+        borderRadius: 8,
         paddingHorizontal: 8,
     },
 
     input: {
         flex: 1,
-        padding: 10,
+        padding: 12,
         color: '#ECEDEE',
     },
 });
