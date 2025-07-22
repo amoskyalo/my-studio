@@ -44,7 +44,7 @@ export default function CommunityScreen() {
                 minHeight: 40,
             }}
             indicatorStyle={{
-                backgroundColor: '#ed6c02',
+                backgroundColor: '#e65100',
                 height: 3,
             }}
             activeColor={color}
@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
         bottom: 100,
         right: 20,
         zIndex: 1,
-        backgroundColor: '#ed6c02',
+        backgroundColor: '#e65100',
         borderRadius: 50,
         padding: 16,
         shadowColor: '#000000',

@@ -30,10 +30,10 @@ export default function TabLayout() {
             <Tabs.Screen
                 name="index"
                 options={{
-                    title: 'Explore',
+                    title: 'Discover',
                     headerTitleAlign: 'left',
                     tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-                    headerRight: () => <IconSymbol name="bell.fill" size={24} color={color} />,
+                    headerRight: () => <IconSymbol name="magnifyingglass" size={24} color={color} />,
                     headerRightContainerStyle: {
                         paddingRight: 16,
                     },
@@ -74,11 +74,11 @@ export default function TabLayout() {
                 }}
             />
             <Tabs.Screen
-                name="chat"
+                name="notifications"
                 options={{
-                    title: 'Chat',
+                    title: 'Notifications',
                     tabBarBadge: 12,
-                    tabBarIcon: ({ color }) => <IconSymbol size={28} name="message.fill" color={color} />,
+                    tabBarIcon: ({ color }) => <IconSymbol size={28} name="bell.fill" color={color} />,
                 }}
             />
             <Tabs.Screen

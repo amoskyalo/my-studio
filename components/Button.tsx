@@ -1,4 +1,5 @@
 import { buttonColors } from '@/constants/Colors';
+import { useThemeColor } from '@/hooks/useThemeColor';
 import { Animated, Pressable, PressableProps, StyleSheet, View } from 'react-native';
 import { ThemedText } from './ThemedText';
 
@@ -13,6 +14,7 @@ type ButtonProps = PressableProps & {
 export default function Button(props: Readonly<ButtonProps>) {
     const { children, color = 'primary', variant = 'contained', startIcon, buttonHeight = 36, ...rest } = props;
     const animatedValue = new Animated.Value(0);
+    const secondaryColor = useThemeColor({}, 'textSecondary');
 
     const handlePressIn = () => {
         Animated.timing(animatedValue, {
@@ -36,19 +38,19 @@ export default function Button(props: Readonly<ButtonProps>) {
         if (variant === 'contained') {
             const backgroundColor = animatedValue.interpolate({
                 inputRange: [0, 1],
-                outputRange: [buttonColors[color].main, buttonColors[color].dark],
+                outputRange: [buttonColors[color].dark, buttonColors[color].main],
             });
 
             return [...baseStyle, styles.contained, { backgroundColor, paddingVertical: 8, minHeight: buttonHeight }];
         } else {
             const borderColor = animatedValue.interpolate({
                 inputRange: [0, 1],
-                outputRange: [buttonColors[color].light, buttonColors[color].dark],
+                outputRange: [buttonColors[color].dark, secondaryColor],
             });
 
             const backgroundColor = animatedValue.interpolate({
                 inputRange: [0, 1],
-                outputRange: ['transparent', `${buttonColors[color].light}08`], // 8% opacity
+                outputRange: ['transparent', `${buttonColors[color].dark}08`], // 8% opacity
             });
 
             return [
@@ -68,7 +70,7 @@ export default function Button(props: Readonly<ButtonProps>) {
         if (variant === 'contained') {
             return styles.containedText;
         } else {
-            return [styles.outlinedText, { color: buttonColors[color].light }];
+            return [styles.outlinedText, { color: secondaryColor }];
         }
     };
 
@@ -76,7 +78,7 @@ export default function Button(props: Readonly<ButtonProps>) {
         if (variant === 'contained') {
             return styles.containedIcon;
         } else {
-            return [styles.outlinedIcon, { color: buttonColors[color].light }];
+            return [styles.outlinedIcon, { color: buttonColors[color].dark }];
         }
     };
 
