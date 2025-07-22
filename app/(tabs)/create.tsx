@@ -1,4 +1,5 @@
 import Button from '@/components/Button';
+import { HapticTab } from '@/components/HapticTab';
 import ImagePicker from '@/components/ImagePicker';
 import SelectField from '@/components/SelectInput';
 import TextField from '@/components/TextFieldInput';
@@ -10,7 +11,7 @@ import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
 import { Checkbox } from 'expo-checkbox';
 import constants from 'expo-constants';
 import { useRef, useState } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 const categories = ['Gaming', 'Coding', 'Podcast', 'Photography'];
@@ -79,12 +80,12 @@ export default function CreateScreen() {
                         <BottomSheetView style={{ paddingBottom: 32 }}>
                             <View style={[styles.bottomSheetHeader, { borderColor }]}>
                                 <ThemedText type="subtitle">Workspace Category</ThemedText>
-                                <Pressable onPress={handleCloseBottomSheet}>
-                                    <IconSymbol name="xmark" size={16} color={textColor} />
-                                </Pressable>
+                                <HapticTab onPress={handleCloseBottomSheet}>
+                                    <IconSymbol name="xmark" size={20} color={textColor} />
+                                </HapticTab>
                             </View>
                             {categories.map((category) => (
-                                <Pressable
+                                <HapticTab
                                     style={styles.bottomSheetItem}
                                     key={category}
                                     onPress={() => {
@@ -101,7 +102,7 @@ export default function CreateScreen() {
                                         }}
                                         color={category === selectedCategory ? '#ed6c02' : undefined}
                                     />
-                                </Pressable>
+                                </HapticTab>
                             ))}
                         </BottomSheetView>
                     </BottomSheet>

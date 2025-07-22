@@ -1,3 +1,4 @@
+import { HapticTab } from '@/components/HapticTab';
 import { ThemedScrollView } from '@/components/ThemedScrollView';
 import { ThemedText } from '@/components/ThemedText';
 import { IconSymbol } from '@/components/ui/IconSymbol';
@@ -31,7 +32,7 @@ export default function CommunityScreenUI({ screen }: Readonly<{ screen: string 
                 >
                     <View style={styles.userDetails}>
                         <Image
-                            source="https://avatars.githubusercontent.com/u/91586973?s=400&u=1d8f7eb2b3502861f5e9f7abb123951301602fa5&v=4"
+                            source={user.avatar}
                             style={{ width: 40, height: 40, borderRadius: 8, marginTop: 8 }}
                         />
                         <View style={{ gap: 3, flex: 1 }}>
@@ -49,7 +50,9 @@ export default function CommunityScreenUI({ screen }: Readonly<{ screen: string 
                                     <ThemedText type="body2">•</ThemedText>
                                     <ThemedText type="body2">{time}</ThemedText>
                                 </View>
-                                <IconSymbol name="ellipsis" size={20} color={color} />
+                                <HapticTab>
+                                    <IconSymbol name="ellipsis" size={20} color={color} />
+                                </HapticTab>
                             </View>
                             <ThemedText type="caption" style={styles.categoryText}>
                                 {category}
@@ -91,16 +94,18 @@ export default function CommunityScreenUI({ screen }: Readonly<{ screen: string 
 
                     <View style={[styles.engageContainer, { justifyContent: 'space-between' }]}>
                         <View style={styles.engageContainer}>
-                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                            <HapticTab style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
                                 <IconSymbol name="heart" size={20} color={color} />
                                 <ThemedText type="body1">{engagements.likes}</ThemedText>
-                            </View>
-                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                            </HapticTab>
+                            <HapticTab style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
                                 <IconSymbol name="message" size={20} color={color} />
                                 <ThemedText type="body1">{engagements.comments}</ThemedText>
-                            </View>
+                            </HapticTab>
                         </View>
-                        <IconSymbol name="square.and.arrow.up" size={20} color={color} />
+                        <HapticTab>
+                            <IconSymbol name="square.and.arrow.up" size={22} color={color} />
+                        </HapticTab>
                     </View>
                 </View>
             ))}

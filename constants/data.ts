@@ -5,7 +5,10 @@ export const journeys = [
         description:
             'Building a clean, distraction-free coding environment with dual monitors, mechanical keyboard, and ergonomic workspace for maximum productivity.',
         cover_image: 'https://i.pinimg.com/1200x/e9/35/84/e93584f7c04545047c1089ff2fbf8fd4.jpg',
-        user: 'asta',
+        user: {
+            name: 'CodeMaster',
+            avatar: 'https://avatars.githubusercontent.com/u/44444?s=400',
+        },
         watches: '1.2k',
         total_updates: 3,
         last_update_date: '9 days ago',
@@ -96,7 +99,10 @@ export const journeys = [
         description:
             'Building the most epic gaming setup for competitive FPS gaming and streaming. Going all out with high refresh rate monitors, mechanical keyboards, and RGB everything!',
         cover_image: 'https://i.pinimg.com/736x/88/b7/55/88b75523a317c36a028cc4be63da7930.jpg',
-        user: 'gaming_beast',
+        user: {
+            name: 'MechKeyLover',
+            avatar: 'https://avatars.githubusercontent.com/u/11111?s=400',
+        },
         watches: '278k',
         total_updates: 4,
         last_update_date: '3 days ago',
@@ -213,7 +219,10 @@ export const journeys = [
         description:
             'Creating a broadcast-quality podcast studio with professional audio equipment, acoustic treatment, and video capabilities for the ultimate content creation experience.',
         cover_image: 'https://i.pinimg.com/736x/7f/49/37/7f49375f87eeac217b58f602ad48ae2e.jpg',
-        user: 'podcast_pro',
+        user: {
+            name: 'PodcastPro',
+            avatar: 'https://avatars.githubusercontent.com/u/22222?s=400',
+        },
         watches: '781',
         total_updates: 3,
         last_update_date: '1 week ago',
@@ -316,7 +325,7 @@ export const communityEngangements = [
     {
         user: {
             name: 'TechBuilder92',
-            image_url: 'https://avatars.githubusercontent.com/u/12345?s=400',
+            avatar: 'https://avatars.githubusercontent.com/u/12345?s=400',
         },
         content: {
             title: 'How to mount 24" monitor without cables showing?',
@@ -334,7 +343,7 @@ export const communityEngangements = [
     {
         user: {
             name: 'StudioMaster',
-            image_url: 'https://avatars.githubusercontent.com/u/67890?s=400',
+            avatar: 'https://avatars.githubusercontent.com/u/67890?s=400',
         },
         content: {
             title: 'Free RGB LED Strip (5m) - Pickup Only',
@@ -356,7 +365,7 @@ export const communityEngangements = [
     {
         user: {
             name: 'MechKeyLover',
-            image_url: 'https://avatars.githubusercontent.com/u/11111?s=400',
+            avatar: 'https://avatars.githubusercontent.com/u/11111?s=400',
         },
         content: {
             title: 'Old Gaming Keyboard (Cherry MX Blue)',
@@ -374,7 +383,7 @@ export const communityEngangements = [
     {
         user: {
             name: 'PodcastPro',
-            image_url: 'https://avatars.githubusercontent.com/u/22222?s=400',
+            avatar: 'https://avatars.githubusercontent.com/u/22222?s=400',
         },
         content: {
             title: 'AT2020 Microphone',
@@ -392,7 +401,7 @@ export const communityEngangements = [
     {
         user: {
             name: 'ChairGuru',
-            image_url: 'https://avatars.githubusercontent.com/u/88888?s=400',
+            avatar: 'https://avatars.githubusercontent.com/u/88888?s=400',
         },
         content: {
             title: 'Free Gaming Chair - Great Condition',
@@ -415,7 +424,7 @@ export const communityEngangements = [
     {
         user: {
             name: 'TechSeller',
-            image_url: 'https://avatars.githubusercontent.com/u/33333?s=400',
+            avatar: 'https://avatars.githubusercontent.com/u/33333?s=400',
         },
         content: {
             title: 'Dell UltraSharp 27" 4K Monitor - $400',
@@ -438,7 +447,7 @@ export const communityEngangements = [
     {
         user: {
             name: 'CodeMaster',
-            image_url: 'https://avatars.githubusercontent.com/u/44444?s=400',
+            avatar: 'https://avatars.githubusercontent.com/u/44444?s=400',
         },
         content: {
             title: 'Ultrawide monitor setup for coding',
@@ -456,7 +465,7 @@ export const communityEngangements = [
     {
         user: {
             name: 'StreamerLife',
-            image_url: 'https://avatars.githubusercontent.com/u/55555?s=400',
+            avatar: 'https://avatars.githubusercontent.com/u/55555?s=400',
         },
         content: {
             title: 'Best microphone arm for desk setup?',

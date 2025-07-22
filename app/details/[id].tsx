@@ -51,7 +51,7 @@ export default function DetailsScreen() {
 
                     <View style={{ borderWidth: 4, borderColor: color, borderRadius: 25 }}>
                         <Image
-                            source="https://avatars.githubusercontent.com/u/91586973?s=400&u=1d8f7eb2b3502861f5e9f7abb123951301602fa5&v=4"
+                            source={journey?.user.avatar}
                             style={{ width: 38, height: 38, borderRadius: 25 }}
                         />
                     </View>
