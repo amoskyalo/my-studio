@@ -44,7 +44,7 @@ const ImagePicker: React.FC<ImagePickerProps> = ({
 
         return {
             border: 'rgba(255, 255, 255, 0.3)',
-            borderFocused: buttonColors[color].main,
+            borderFocused: buttonColors[color].dark,
             label: 'rgba(255, 255, 255, 0.7)',
             labelFocused: buttonColors[color].main,
         };
@@ -127,7 +127,7 @@ const ImagePicker: React.FC<ImagePickerProps> = ({
                     </>
                 ) : (
                     <View style={styles.placeholderContent}>
-                        <Ionicons name="camera" size={28} color="#ed6c02" style={styles.placeholderIcon} />
+                        <Ionicons name="camera" size={28} color="#e65100" style={styles.placeholderIcon} />
                         <Text style={styles.placeholderText}>Add Image</Text>
                         <Text style={styles.placeholderSubtext}>Tap to select from gallery or camera</Text>
                     </View>
@@ -169,12 +169,12 @@ const styles = StyleSheet.create({
     placeholderText: {
         fontSize: 16,
         fontWeight: '500',
-        color: '#ed6c02',
+        color: '#e65100',
         marginBottom: 4,
     },
     placeholderSubtext: {
         fontSize: 12,
-        color: '#ed6c02',
+        color: '#e65100',
         textAlign: 'center',
     },
     imagePreview: {

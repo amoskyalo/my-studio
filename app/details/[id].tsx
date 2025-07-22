@@ -12,6 +12,7 @@ import { FlatList, StyleSheet, View } from 'react-native';
 export default function DetailsScreen() {
     const { id } = useLocalSearchParams();
     const color = useThemeColor({}, 'divider');
+    const secondaryColor = useThemeColor({}, 'textSecondary');
     const journey = journeys.find((journey) => journey.id === id);
 
     return (
@@ -41,7 +42,7 @@ export default function DetailsScreen() {
                             <Button
                                 variant="outlined"
                                 color="secondary"
-                                startIcon={<IconSymbol name="eye" size={20} color="#ff9800" />}
+                                startIcon={<IconSymbol name="eye" size={20} color={secondaryColor} />}
                             >
                                 Watch {journey?.watches}
                             </Button>
@@ -64,8 +65,8 @@ export default function DetailsScreen() {
                             {title}
                         </ThemedText>
                         <View style={[styles.flexRow, { marginTop: 8, gap: 4 }]}>
-                            <IconSymbol name="calendar" size={16} color="#2196F3" />
-                            <ThemedText type="caption" style={{ opacity: 0.9, color: '#2196F3' }}>
+                            <IconSymbol name="calendar" size={16} color={secondaryColor} />
+                            <ThemedText type="caption" style={{ opacity: 0.9, color: secondaryColor }}>
                                 {date}
                             </ThemedText>
                         </View>
@@ -119,13 +120,11 @@ export default function DetailsScreen() {
                                 style={{
                                     width: 18,
                                     height: 18,
-                                    borderColor: color,
                                     position: 'absolute',
                                     left: -9,
                                     top: -28,
-                                    borderWidth: 2,
                                     borderRadius: 25,
-                                    backgroundColor: index === 0 ? '#2196F3' : 'transparent',
+                                    backgroundColor: index === 0 ? secondaryColor : 'transparent',
                                 }}
                             />
                         </View>

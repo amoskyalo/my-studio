@@ -111,7 +111,6 @@ export default function CommunityScreenUI({ screen }: Readonly<{ screen: string 
 const styles = StyleSheet.create({
     container: {
         borderTopWidth: 1,
-        position: 'relative',
         flex: 1,
         marginBottom: 80,
     },
@@ -126,7 +125,7 @@ const styles = StyleSheet.create({
         gap: 8,
     },
     categoryText: {
-        backgroundColor: '#ed6c02',
+        backgroundColor: '#e65100',
         paddingHorizontal: 4,
         paddingBottom: 2,
         paddingTop: 1,

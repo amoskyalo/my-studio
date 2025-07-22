@@ -1,5 +1,5 @@
-const tintColorLight = '#ed6c02';
-const tintColorDark = '#ed6c02';
+const tintColorLight = '#e65100';
+const tintColorDark = '#e65100';
 
 export const buttonColors = {
     primary: {
@@ -24,6 +24,7 @@ export const Colors = {
         tabIconSelected: tintColorLight,
         divider: 'rgba(0, 0, 0, 0.2)',
         textDisabledColor: 'rgba(0, 0, 0, 0.5)',
+        textSecondary: '#e65100',
     },
     dark: {
         text: '#ECEDEE',
@@ -34,5 +35,6 @@ export const Colors = {
         tabIconSelected: tintColorDark,
         divider: 'rgba(255, 255, 255, 0.2)',
         textDisabledColor: 'rgba(255, 255, 255, 0.5)',
+        textSecondary: '#e65100',
     },
 };
