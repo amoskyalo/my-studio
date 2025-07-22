@@ -39,7 +39,7 @@ export default function HomeScreen({ screen }: Readonly<{ screen: string }>) {
                                         </ThemedText>
                                         <View style={[styles.flexRow, { marginTop: 2, gap: 4 }]}>
                                             <ThemedText type="caption" style={{ opacity: 0.9 }}>
-                                                @{journey.user}
+                                                @{journey.user.name}
                                             </ThemedText>
                                         </View>
                                     </View>
