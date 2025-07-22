@@ -310,4 +310,165 @@ export const journeys = [
             },
         ],
     },
- ];
+];
+
+export const communityEngangements = [
+    {
+        user: {
+            name: 'TechBuilder92',
+            image_url: 'https://avatars.githubusercontent.com/u/12345?s=400',
+        },
+        content: {
+            title: 'How to mount 24" monitor without cables showing?',
+            body: 'Setting up dual monitors and want clean cable management. Any recommendations?',
+            images: [],
+        },
+        engagements: {
+            likes: 8,
+            comments: 12,
+        },
+        hashtags: ['#monitors', '#cables'],
+        category: 'q&a',
+        time: '2h',
+    },
+    {
+        user: {
+            name: 'StudioMaster',
+            image_url: 'https://avatars.githubusercontent.com/u/67890?s=400',
+        },
+        content: {
+            title: 'Free RGB LED Strip (5m) - Pickup Only',
+            body: "Just finished upgrading my entire studio lighting setup and have this leftover 5m RGB LED strip. It's the addressable kind with individual LED control - perfect for bias lighting behind monitors. Comes with controller and power adapter. Used for about 6 months, works perfectly. Located downtown near the tech district.",
+            images: [
+                'https://i.pinimg.com/736x/05/6e/da/056eda1117ab2848da4180504e48e836.jpg',
+                'https://i.pinimg.com/1200x/67/76/18/6776187e9c638e34d37965f3185d8cce.jpg',
+                'https://i.pinimg.com/1200x/19/20/07/1920074d38de43d5a95ea3473a78d0ce.jpg',
+            ],
+        },
+        engagements: {
+            likes: 45,
+            comments: 23,
+        },
+        hashtags: ['#giveaway', '#lighting'],
+        category: 'giveaway',
+        time: '4h',
+    },
+    {
+        user: {
+            name: 'MechKeyLover',
+            image_url: 'https://avatars.githubusercontent.com/u/11111?s=400',
+        },
+        content: {
+            title: 'Old Gaming Keyboard (Cherry MX Blue)',
+            body: 'Upgraded to custom build. This served me well for 3 years!',
+            images: [],
+        },
+        engagements: {
+            likes: 78,
+            comments: 41,
+        },
+        hashtags: ['#keyboard', '#mechanical', '#free'],
+        category: 'gaming',
+        time: '8h',
+    },
+    {
+        user: {
+            name: 'PodcastPro',
+            image_url: 'https://avatars.githubusercontent.com/u/22222?s=400',
+        },
+        content: {
+            title: 'AT2020 Microphone',
+            body: 'Making the jump to XLR so this trusty AT2020 USB needs a new home. Recorded over 100 podcast episodes with crystal clear quality. USB version so no audio interface needed - just plug and play. Still have original packaging and shock mount. Perfect for anyone starting their audio journey!',
+            images: [],
+        },
+        engagements: {
+            likes: 12,
+            comments: 7,
+        },
+        hashtags: ['#audio', '#mic'],
+        category: 'podcast',
+        time: '6h',
+    },
+    {
+        user: {
+            name: 'ChairGuru',
+            image_url: 'https://avatars.githubusercontent.com/u/88888?s=400',
+        },
+        content: {
+            title: 'Free Gaming Chair - Great Condition',
+            body: "Moving out and can't take this with me. Used for about a year, still in excellent shape. Adjustable height, reclining backrest, and super comfortable for long gaming sessions.",
+            images: [
+                'https://i.pinimg.com/736x/63/cb/c2/63cbc2f3012f817d07237c50e8df1fa2.jpg',
+                'https://i.pinimg.com/1200x/85/8d/8e/858d8e650be97786a3d5a95bb7855dc2.jpg',
+                'https://i.pinimg.com/1200x/0b/17/27/0b172742c6f8f92469c27a6cdb365b13.jpg',
+                'https://i.pinimg.com/1200x/d0/06/56/d00656b4a0d1be305a70975ebe56a16c.jpg',
+            ],
+        },
+        engagements: {
+            likes: 32,
+            comments: 19,
+        },
+        hashtags: ['#free', '#chair', '#gaming'],
+        category: 'giveaway',
+        time: '1h',
+    },
+    {
+        user: {
+            name: 'TechSeller',
+            image_url: 'https://avatars.githubusercontent.com/u/33333?s=400',
+        },
+        content: {
+            title: 'Dell UltraSharp 27" 4K Monitor - $400',
+            body: 'Excellent condition, barely used. Perfect for design work and coding. Comes with original stand and cables.',
+            images: [
+                'https://i.pinimg.com/1200x/08/c7/54/08c754bf4471bd81e636c74ff6b65213.jpg',
+                'https://i.pinimg.com/736x/47/3e/b1/473eb175d281735e914f0466f1f8cba1.jpg',
+                'https://i.pinimg.com/736x/5d/44/8e/5d448e49cafa9152fb3efa9b26a9f4f1.jpg',
+                'https://i.pinimg.com/736x/15/f8/61/15f861908613ea980ce43f51ab55c764.jpg'
+            ],
+        },
+        engagements: {
+            likes: 67,
+            comments: 34,
+        },
+        hashtags: ['#monitor', '#4k', '#dell'],
+        category: 'marketplace',
+        time: '12h',
+    },
+    {
+        user: {
+            name: 'CodeMaster',
+            image_url: 'https://avatars.githubusercontent.com/u/44444?s=400',
+        },
+        content: {
+            title: 'Ultrawide monitor setup for coding',
+            body: 'Finally pulled the trigger on the LG 34WN80C-B ultrawide and I\'m blown away! Coming from dual 24" monitors, this 34" is a game changer for development. Can fit VS Code, browser, and terminal side by side comfortably. The USB-C with 60W power delivery means my MacBook setup is super clean with just one cable. Anyone on the fence about ultrawides for coding - just do it!',
+            images: [],
+        },
+        engagements: {
+            likes: 24,
+            comments: 18,
+        },
+        hashtags: ['#ultrawide', '#monitor', '#setup'],
+        category: 'coding',
+        time: '5h',
+    },
+    {
+        user: {
+            name: 'StreamerLife',
+            image_url: 'https://avatars.githubusercontent.com/u/55555?s=400',
+        },
+        content: {
+            title: 'Best microphone arm for desk setup?',
+            body: 'Looking for a sturdy mic arm that clamps to desk. Budget around $50.',
+            images: [],
+        },
+        engagements: {
+            likes: 15,
+            comments: 8,
+        },
+        hashtags: ['#microphone', '#desk', '#streaming'],
+        category: 'q&a',
+        time: '5h',
+    },
+];

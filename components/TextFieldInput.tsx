@@ -1,4 +1,3 @@
-// TextField.tsx
 import { buttonColors } from '@/constants/Colors';
 import { useThemeColor } from '@/hooks/useThemeColor';
 import React, { useState } from 'react';
@@ -34,7 +33,7 @@ const TextField: React.FC<TextFieldProps> = ({
     helperText,
     error = false,
     errorText,
-    variant = 'outlined', // Default to 'outlined' for all inputs
+    variant = 'outlined',
     color = 'primary',
     multiline = false,
     numberOfLines = 1,
@@ -98,7 +97,11 @@ const TextField: React.FC<TextFieldProps> = ({
 
     return (
         <View>
-            {label && <ThemedText type="body1" style={{ fontWeight: 'semibold' }}>{label}</ThemedText>}
+            {label && (
+                <ThemedText type="body1" style={{ fontWeight: 'semibold' }}>
+                    {label}
+                </ThemedText>
+            )}
             <View style={getContainerStyle()}>
                 <TextInput
                     style={[
@@ -119,7 +122,6 @@ const TextField: React.FC<TextFieldProps> = ({
                 />
             </View>
 
-            {/* Helper Text or Error Text */}
             {(helperText || (error && errorText)) && (
                 <Text
                     style={[

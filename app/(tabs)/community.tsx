@@ -1,8 +1,9 @@
 import { ThemedView } from '@/components/ThemedView';
+import { IconSymbol } from '@/components/ui/IconSymbol';
 import { useThemeColor } from '@/hooks/useThemeColor';
 import CommunityScreenUI from '@/screen_ui/community';
 import React from 'react';
-import { StyleSheet, useWindowDimensions } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { TabBar, TabBarProps, TabView } from 'react-native-tab-view';
 
 const routes = [
@@ -10,9 +11,10 @@ const routes = [
     { key: 'gaming', title: 'Gaming' },
     { key: 'coding', title: 'Coding' },
     { key: 'podcast', title: 'Podcast' },
+    { key: 'photography', title: 'Photography' },
     { key: 'marketplace', title: 'Marketplace' },
     { key: 'giveaway', title: 'Giveaways' },
-    { key: 'qa', title: 'Q&A' },
+    { key: 'q&a', title: 'Q&A' },
 ];
 
 export default function CommunityScreen() {
@@ -66,6 +68,10 @@ export default function CommunityScreen() {
                     },
                 }}
             />
+
+            <View style={styles.floatingButton}>
+                <IconSymbol name="plus" size={24} color={color} />
+            </View>
         </ThemedView>
     );
 }
@@ -81,5 +87,23 @@ const styles = StyleSheet.create({
     activeTabText: {
         color: '#007AFF',
         fontWeight: '600',
+    },
+
+    floatingButton: {
+        position: 'absolute',
+        bottom: 100,
+        right: 20,
+        zIndex: 1,
+        backgroundColor: '#ed6c02',
+        borderRadius: 50,
+        padding: 16,
+        shadowColor: '#000000',
+        shadowOffset: {
+            width: 0,
+            height: 18,
+        },
+        shadowOpacity: 0.25,
+        shadowRadius: 20.0,
+        elevation: 24,
     },
 });
