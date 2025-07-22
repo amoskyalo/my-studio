@@ -36,10 +36,11 @@ My Studio transforms workspace evolution into engaging content by putting projec
 The platform puts projects at the center, not profiles - but creators can still build their personal brand and monetize their knowledge while inspiring others through their building journey.
 
 <div style="display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0;">
-  <img src="WhatsApp Image 2025-07-22 at 14.43.56_d4307ce6.jpg" width="250" alt="alt text" style="margin: 8px;">
-  <img src="WhatsApp Image 2025-07-22 at 14.43.56_62778ce4.jpg" width="250" alt="alt text" style="margin: 8px;">
-  <img src="WhatsApp Image 2025-07-22 at 14.43.55_1632b597.jpg" width="250" alt="alt text" style="margin: 8px;">
-  <img src="WhatsApp Image 2025-07-22 at 14.43.55_e1d2b44e.jpg" width="250" alt="alt text" style="margin: 8px;">
-  <img src="WhatsApp Image 2025-07-22 at 14.43.55_79ff74a6.jpg" width="250" alt="alt text" style="margin: 8px;">
-  <img src="WhatsApp Image 2025-07-22 at 14.43.54_c60d7de1.jpg" width="250" alt="alt text" style="margin: 8px;">
+  <img src="snapshots/sn6.jpg" width="250" alt="alt text" style="margin: 8px;">
+  <img src="snapshots/sn7.jpg" width="250" alt="alt text" style="margin: 8px;">
+  <img src="snapshots/sn2.jpg" width="250" alt="alt text" style="margin: 8px;">
+  <img src="snapshots/sn3.jpg" width="250" alt="alt text" style="margin: 8px;">
+  <img src="snapshots/sn5.jpg" width="250" alt="alt text" style="margin: 8px;">
+  <img src="snapshots/sn4.jpg" width="250" alt="alt text" style="margin: 8px;">
+  <img src="snapshots/sn1.jpg" width="250" alt="alt text" style="margin: 8px;">
 </div>
