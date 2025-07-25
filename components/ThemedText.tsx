@@ -5,7 +5,7 @@ import { useThemeColor } from '@/hooks/useThemeColor';
 export type ThemedTextProps = TextProps & {
     lightColor?: string;
     darkColor?: string;
-    type?: 'title' | 'subtitle' | 'link' | 'caption' | 'body1' | 'body2';
+    type?: 'title' | 'subtitle' | 'link' | 'caption' | 'body1' | 'body2' | 'subtitle2';
 };
 
 export function ThemedText({ style, lightColor, darkColor, type = 'body2', ...rest }: ThemedTextProps) {
@@ -17,6 +17,7 @@ export function ThemedText({ style, lightColor, darkColor, type = 'body2', ...re
                 { color },
                 type === 'title' ? styles.title : undefined,
                 type === 'subtitle' ? styles.subtitle : undefined,
+                type === 'subtitle2' ? styles.subtitle2 : undefined,
                 type === 'link' ? styles.link : undefined,
                 type === 'body1' ? styles.body1 : undefined,
                 type === 'body2' ? styles.body2 : undefined,
@@ -35,6 +36,10 @@ const styles = StyleSheet.create({
     },
     subtitle: {
         fontSize: 22,
+        fontWeight: 'bold',
+    },
+    subtitle2: {
+        fontSize: 18,
         fontWeight: 'bold',
     },
     body1: {

@@ -517,3 +517,32 @@ export const communityEngangements = [
         time: '5h',
     },
 ];
+
+export const notifications = [
+    {
+        id: '10',
+        data: '@gadget_store has a 20% off sale on mechanical keyboards. Great for your coding setup!',
+        time: '3 days ago',
+        type: 'product_post',
+    },
+    {
+        id: '1',
+        data: '@sarah_dev started watching your Minimalist coding setup project.',
+        time: 'Today at 2:45 PM',
+        type: 'watch',
+    },
+    {
+        id: '2',
+        data: '@mike_designer commented on your post: "This workspace is absolutely stunning! 🔥"',
+        time: 'Today at 1:20 PM',
+        type: 'comment',
+    },
+    {
+        id: '3',
+        data: '@tech_deals is selling a MacBook Pro M3 16" at $2,299. Perfect for your Mobile App Development setup!',
+        time: 'Today at 11:15 AM',
+        type: 'product_post',
+    },
+];
+
+export const messages = [];

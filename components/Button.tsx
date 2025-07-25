@@ -9,12 +9,23 @@ type ButtonProps = PressableProps & {
     variant?: 'contained' | 'outlined';
     startIcon?: React.ReactNode;
     buttonHeight?: number;
+    size?: 'small' | 'medium' | 'large';
 };
 
 export default function Button(props: Readonly<ButtonProps>) {
-    const { children, color = 'primary', variant = 'contained', startIcon, buttonHeight = 36, ...rest } = props;
+    const {
+        children,
+        buttonHeight,
+        color = 'secondary',
+        variant = 'contained',
+        startIcon,
+        size = 'large',
+        ...rest
+    } = props;
     const animatedValue = new Animated.Value(0);
     const secondaryColor = useThemeColor({}, 'textSecondary');
+
+    const height = size === 'small' ? 28 : size === 'large' ? 36 : 32;
 
     const handlePressIn = () => {
         Animated.timing(animatedValue, {
@@ -33,7 +44,10 @@ export default function Button(props: Readonly<ButtonProps>) {
     };
 
     const getButtonStyle = () => {
-        const baseStyle = [styles.buttonContainer];
+        const baseStyle = [
+            styles.buttonContainer,
+            { borderRadius: size === 'small' || size === 'medium' ? 4 : 8, height: buttonHeight ?? height },
+        ];
 
         if (variant === 'contained') {
             const backgroundColor = animatedValue.interpolate({
@@ -41,7 +55,7 @@ export default function Button(props: Readonly<ButtonProps>) {
                 outputRange: [buttonColors[color].dark, buttonColors[color].main],
             });
 
-            return [...baseStyle, styles.contained, { backgroundColor, paddingVertical: 8, minHeight: buttonHeight }];
+            return [...baseStyle, styles.contained, { backgroundColor }];
         } else {
             const borderColor = animatedValue.interpolate({
                 inputRange: [0, 1],
@@ -59,8 +73,6 @@ export default function Button(props: Readonly<ButtonProps>) {
                 {
                     borderColor,
                     backgroundColor,
-                    paddingVertical: 7,
-                    minHeight: buttonHeight,
                 },
             ];
         }
@@ -70,7 +82,7 @@ export default function Button(props: Readonly<ButtonProps>) {
         if (variant === 'contained') {
             return styles.containedText;
         } else {
-            return [styles.outlinedText, { color: secondaryColor }];
+            return { color: secondaryColor };
         }
     };
 
@@ -86,12 +98,8 @@ export default function Button(props: Readonly<ButtonProps>) {
         <Pressable onPressIn={handlePressIn} onPressOut={handlePressOut} {...rest}>
             <Animated.View style={getButtonStyle()}>
                 <View style={styles.buttonContent}>
-                    {startIcon && (
-                        <View style={[styles.iconContainer, getIconStyle()]}>
-                            {startIcon}
-                        </View>
-                    )}
-                    <ThemedText type="body1" style={getTextStyle()}>
+                    {startIcon && <View style={[styles.iconContainer, getIconStyle()]}>{startIcon}</View>}
+                    <ThemedText type={size === 'small' ? 'caption' : size === 'medium' ? 'body2' : 'body1'} style={getTextStyle()}>
                         {children}
                     </ThemedText>
                 </View>
@@ -102,11 +110,9 @@ export default function Button(props: Readonly<ButtonProps>) {
 
 const styles = StyleSheet.create({
     buttonContainer: {
-        paddingHorizontal: 16,
-        borderRadius: 8,
+        paddingHorizontal: 8,
         alignItems: 'center',
         justifyContent: 'center',
-
         flex: 1,
         width: '100%',
     },
@@ -134,10 +140,6 @@ const styles = StyleSheet.create({
     },
     containedText: {
         color: '#ffffff',
-        fontSize: 16,
-    },
-    outlinedText: {
-        fontSize: 16,
     },
     containedIcon: {
         // Icon inherits white color for contained buttons

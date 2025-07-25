@@ -1,11 +1,11 @@
+import { ThemedScrollView } from '@/components/ThemedScrollView'
 import { ThemedText } from '@/components/ThemedText'
-import { ThemedView } from '@/components/ThemedView'
 import React from 'react'
 
 export default function AccountScreen() {
   return (
-    <ThemedView>
+    <ThemedScrollView>
         <ThemedText>Account</ThemedText>
-    </ThemedView>
+    </ThemedScrollView>
   )
 }
