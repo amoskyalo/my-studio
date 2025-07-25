@@ -19,6 +19,8 @@ const MAPPING = {
     'person.2': 'people-outline',
     'square.and.arrow.up': 'square',
     'chevron.down': 'keyboard-arrow-down',
+    tag: 'sell',
+    gear: 'settings',
     plus: 'add',
     heart: 'favorite-outline',
     ellipsis: 'more-horiz',

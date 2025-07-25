@@ -433,7 +433,7 @@ export const communityEngangements = [
                 'https://i.pinimg.com/1200x/08/c7/54/08c754bf4471bd81e636c74ff6b65213.jpg',
                 'https://i.pinimg.com/736x/47/3e/b1/473eb175d281735e914f0466f1f8cba1.jpg',
                 'https://i.pinimg.com/736x/5d/44/8e/5d448e49cafa9152fb3efa9b26a9f4f1.jpg',
-                'https://i.pinimg.com/736x/15/f8/61/15f861908613ea980ce43f51ab55c764.jpg'
+                'https://i.pinimg.com/736x/15/f8/61/15f861908613ea980ce43f51ab55c764.jpg',
             ],
         },
         engagements: {
@@ -481,3 +481,32 @@ export const communityEngangements = [
         time: '5h',
     },
 ];
+
+export const notifications = [
+    {
+        id: '10',
+        data: '@gadget_store has a 20% off sale on mechanical keyboards. Great for your coding setup!',
+        time: '3 days ago',
+        type: 'product_post',
+    },
+    {
+        id: '1',
+        data: '@sarah_dev started watching your Minimalist coding setup project.',
+        time: 'Today at 2:45 PM',
+        type: 'watch',
+    },
+    {
+        id: '2',
+        data: '@mike_designer commented on your post: "This workspace is absolutely stunning! 🔥"',
+        time: 'Today at 1:20 PM',
+        type: 'comment',
+    },
+    {
+        id: '3',
+        data: '@tech_deals is selling a MacBook Pro M3 16" at $2,299. Perfect for your Mobile App Development setup!',
+        time: 'Today at 11:15 AM',
+        type: 'product_post',
+    },
+];
+
+export const messages = [];

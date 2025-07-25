@@ -25,44 +25,33 @@ export default function TabLayout() {
                     },
                     default: {},
                 }),
+                headerTitleAlign: 'left',
+                headerShadowVisible: false,
+                headerStyle: {
+                    backgroundColor: backgroundColor,
+                },
+                headerTitleStyle: {
+                    fontSize: 24,
+                },
+                headerRightContainerStyle: {
+                    paddingRight: 16,
+                },
             }}
         >
             <Tabs.Screen
                 name="index"
                 options={{
                     title: 'Discover',
-                    headerTitleAlign: 'left',
                     tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
                     headerRight: () => <IconSymbol name="magnifyingglass" size={24} color={color} />,
-                    headerRightContainerStyle: {
-                        paddingRight: 16,
-                    },
-                    headerShadowVisible: false,
-                    headerTitleStyle: {
-                        fontSize: 24,
-                    },
-                    headerStyle: {
-                        backgroundColor: backgroundColor,
-                    },
                 }}
             />
             <Tabs.Screen
                 name="community"
                 options={{
                     title: 'Community',
-                    headerTitleAlign: 'left',
-                    headerShadowVisible: false,
-                    headerStyle: {
-                        backgroundColor: backgroundColor,
-                    },
-                    headerTitleStyle: {
-                        fontSize: 24,
-                    },
                     tabBarIcon: ({ color }) => <IconSymbol size={34} name="person.3.fill" color={color} />,
                     headerRight: () => <IconSymbol name="magnifyingglass" size={24} color={color} />,
-                    headerRightContainerStyle: {
-                        paddingRight: 16,
-                    },
                 }}
             />
             <Tabs.Screen
@@ -74,11 +63,12 @@ export default function TabLayout() {
                 }}
             />
             <Tabs.Screen
-                name="notifications"
+                name="inbox"
                 options={{
-                    title: 'Notifications',
+                    title: 'Inbox',
                     tabBarBadge: 12,
                     tabBarIcon: ({ color }) => <IconSymbol size={28} name="bell.fill" color={color} />,
+                    headerRight: () => <IconSymbol name="gear" size={24} color={color} />,
                 }}
             />
             <Tabs.Screen
