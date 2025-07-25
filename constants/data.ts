@@ -8,6 +8,22 @@ export const journeys = [
         user: {
             name: 'CodeMaster',
             avatar: 'https://avatars.githubusercontent.com/u/44444?s=400',
+            about: 'Software Engineer | Anime | Gamer',
+            links: [
+                {
+                    name: 'GitHub',
+                    link: 'https://github.com/CodeMaster',
+                },
+                {
+                    name: 'LinkedIn',
+                    link: 'https://linkedin.com/in/CodeMaster',
+                },
+                {
+                    name: 'Twitter',
+                    link: 'https://twitter.com/CodeMaster',
+                },
+            ],
+            projects: [],
         },
         watches: '1.2k',
         total_updates: 3,
@@ -102,6 +118,14 @@ export const journeys = [
         user: {
             name: 'MechKeyLover',
             avatar: 'https://avatars.githubusercontent.com/u/11111?s=400',
+            about: 'I am a gamer and a keyboard enthusiast. I love to build epic gaming setups and share my journey with others.',
+            links: [
+                {
+                    name: 'Twitter',
+                    link: 'https://twitter.com/MechKeyLover',
+                },
+            ],
+            projects: [],
         },
         watches: '278k',
         total_updates: 4,
@@ -220,8 +244,20 @@ export const journeys = [
             'Creating a broadcast-quality podcast studio with professional audio equipment, acoustic treatment, and video capabilities for the ultimate content creation experience.',
         cover_image: 'https://i.pinimg.com/736x/7f/49/37/7f49375f87eeac217b58f602ad48ae2e.jpg',
         user: {
-            name: 'PodcastPro',
+            name: 'Iko Nini Podcast',
             avatar: 'https://avatars.githubusercontent.com/u/22222?s=400',
+            about: "Iko Nini is a Kenya podcast that strives to inspire, inform, educate and entertain.IKO NINI sits with everyone from artists to politicians, comics to lawyers, atheists to believers. This has made us the number one in Kenya's Most Honest & “REAL” Conversations",
+            links: [
+                {
+                    name: 'Instagram',
+                    link: 'instagram.com/ikonini',
+                },
+                {
+                    name: 'Twitter',
+                    link: 'twitter.com/ikonini',
+                },
+            ],
+            projects: [],
         },
         watches: '781',
         total_updates: 3,
@@ -433,7 +469,7 @@ export const communityEngangements = [
                 'https://i.pinimg.com/1200x/08/c7/54/08c754bf4471bd81e636c74ff6b65213.jpg',
                 'https://i.pinimg.com/736x/47/3e/b1/473eb175d281735e914f0466f1f8cba1.jpg',
                 'https://i.pinimg.com/736x/5d/44/8e/5d448e49cafa9152fb3efa9b26a9f4f1.jpg',
-                'https://i.pinimg.com/736x/15/f8/61/15f861908613ea980ce43f51ab55c764.jpg'
+                'https://i.pinimg.com/736x/15/f8/61/15f861908613ea980ce43f51ab55c764.jpg',
             ],
         },
         engagements: {
