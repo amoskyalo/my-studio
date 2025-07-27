@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
         marginTop: 8,
     },
     outlinedContainer: {
-        borderRadius: 8,
+        borderRadius: 6,
         paddingHorizontal: 12,
         paddingVertical: 8,
     },

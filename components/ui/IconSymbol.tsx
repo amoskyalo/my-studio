@@ -19,13 +19,15 @@ const MAPPING = {
     'person.2': 'people-outline',
     'square.and.arrow.up': 'square',
     'chevron.down': 'keyboard-arrow-down',
+    'arrow.left': 'keyboard-backspace',
+    'eye.slash': 'visibility-off',
     tag: 'sell',
     gear: 'settings',
     plus: 'add',
     heart: 'favorite-outline',
     ellipsis: 'more-horiz',
     calendar: 'calendar-today',
-    eye: 'remove-red-eye',
+    eye: 'visibility',
     magnifyingglass: 'search',
 } as IconMapping;
 

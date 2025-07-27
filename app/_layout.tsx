@@ -1,7 +1,8 @@
-import { IconSymbol } from '@/components/ui/IconSymbol';
+import { SessionProvider } from '@/context/authcontext';
+import { RootNavigator } from '@/controllers/rootnavigator';
+import { SplashScreenController } from '@/controllers/splash';
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import 'react-native-reanimated';
 
@@ -14,26 +15,15 @@ export default function RootLayout() {
     });
 
     if (!loaded) {
-        // Async font loading only occurs in development.
         return null;
     }
 
     return (
         <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-            <Stack>
-                <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-                <Stack.Screen
-                    name="details/[id]"
-                    options={{
-                        headerTitleStyle: {
-                            color: 'transparent',
-                        },
-                        headerBackTitle: 'Back',
-                        headerRight: () => <IconSymbol name="square.and.arrow.up" size={28} color="#2196F3" />,
-                    }}
-                />
-                <Stack.Screen name="+not-found" />
-            </Stack>
+            <SessionProvider>
+                <SplashScreenController />
+                <RootNavigator />
+            </SessionProvider>
             <StatusBar style="auto" />
         </ThemeProvider>
     );

@@ -25,7 +25,7 @@ export default function Button(props: Readonly<ButtonProps>) {
     const animatedValue = new Animated.Value(0);
     const secondaryColor = useThemeColor({}, 'textSecondary');
 
-    const height = size === 'small' ? 28 : size === 'large' ? 36 : 32;
+    const height = size === 'small' ? 28 : size === 'medium' ? 32 : 54;
 
     const handlePressIn = () => {
         Animated.timing(animatedValue, {
@@ -46,7 +46,11 @@ export default function Button(props: Readonly<ButtonProps>) {
     const getButtonStyle = () => {
         const baseStyle = [
             styles.buttonContainer,
-            { borderRadius: size === 'small' || size === 'medium' ? 4 : 8, height: buttonHeight ?? height },
+            {
+                borderRadius: size === 'small' || size === 'medium' ? 4 : 6,
+                minHeight: buttonHeight ?? height,
+                height: buttonHeight ?? height,
+            },
         ];
 
         if (variant === 'contained') {
@@ -64,7 +68,7 @@ export default function Button(props: Readonly<ButtonProps>) {
 
             const backgroundColor = animatedValue.interpolate({
                 inputRange: [0, 1],
-                outputRange: ['transparent', `${buttonColors[color].dark}08`], // 8% opacity
+                outputRange: ['transparent', `${buttonColors[color].dark}08`],
             });
 
             return [
@@ -95,11 +99,19 @@ export default function Button(props: Readonly<ButtonProps>) {
     };
 
     return (
-        <Pressable onPressIn={handlePressIn} onPressOut={handlePressOut} {...rest}>
+        <Pressable
+            onPressIn={handlePressIn}
+            onPressOut={handlePressOut}
+            style={{ height: buttonHeight ?? height }}
+            {...rest}
+        >
             <Animated.View style={getButtonStyle()}>
                 <View style={styles.buttonContent}>
                     {startIcon && <View style={[styles.iconContainer, getIconStyle()]}>{startIcon}</View>}
-                    <ThemedText type={size === 'small' ? 'caption' : size === 'medium' ? 'body2' : 'body1'} style={getTextStyle()}>
+                    <ThemedText
+                        type={size === 'small' ? 'caption' : size === 'medium' ? 'body2' : 'body1'}
+                        style={[getTextStyle(), { fontWeight: '600' }]}
+                    >
                         {children}
                     </ThemedText>
                 </View>
@@ -141,10 +153,6 @@ const styles = StyleSheet.create({
     containedText: {
         color: '#ffffff',
     },
-    containedIcon: {
-        // Icon inherits white color for contained buttons
-    },
-    outlinedIcon: {
-        // Icon gets the button color for outlined buttons
-    },
+    containedIcon: {},
+    outlinedIcon: {},
 });

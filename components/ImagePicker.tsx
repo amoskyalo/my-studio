@@ -134,7 +134,6 @@ const ImagePicker: React.FC<ImagePickerProps> = ({
                 )}
             </TouchableOpacity>
 
-            {/* Helper Text or Error Text */}
             {(helperText || (error && errorText)) && (
                 <Text style={[styles.helperText, { color: error ? '#f44336' : 'rgba(255, 255, 255, 0.6)' }]}>
                     {error && errorText ? errorText : helperText}
@@ -146,7 +145,7 @@ const ImagePicker: React.FC<ImagePickerProps> = ({
 
 const styles = StyleSheet.create({
     container: {
-        borderRadius: 8,
+        borderRadius: 6,
         borderStyle: 'dashed',
         backgroundColor: 'rgba(255, 255, 255, 0.02)',
         overflow: 'hidden',

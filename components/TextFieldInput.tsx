@@ -2,7 +2,10 @@ import { buttonColors } from '@/constants/Colors';
 import { useThemeColor } from '@/hooks/useThemeColor';
 import React, { useState } from 'react';
 import { StyleSheet, Text, TextInput, TextInputProps, View } from 'react-native';
+import { HapticTab } from './HapticTab';
 import { ThemedText } from './ThemedText';
+import { IconSymbol } from './ui/IconSymbol';
+
 type ColorScheme = {
     border: string;
     borderFocused: string;
@@ -23,6 +26,7 @@ type TextFieldProps = TextInputProps & {
     multiline?: boolean;
     numberOfLines?: number;
     multilineHeight?: number;
+    type?: 'normal' | 'password';
 };
 
 const TextField: React.FC<TextFieldProps> = ({
@@ -34,13 +38,15 @@ const TextField: React.FC<TextFieldProps> = ({
     error = false,
     errorText,
     variant = 'outlined',
-    color = 'primary',
+    color = 'secondary',
     multiline = false,
     numberOfLines = 1,
     multilineHeight = 150,
+    type = 'normal',
     ...textInputProps
 }) => {
     const [isFocused, setIsFocused] = useState(false);
+    const [isPasswordVisible, setIsPasswordVisible] = useState(false);
     const dividerColor = useThemeColor({}, 'divider');
     const textColor = useThemeColor({}, 'text');
 
@@ -50,6 +56,10 @@ const TextField: React.FC<TextFieldProps> = ({
 
     const handleBlur = () => {
         setIsFocused(false);
+    };
+
+    const togglePasswordVisibility = () => {
+        setIsPasswordVisible(!isPasswordVisible);
     };
 
     const getColors = (): ColorScheme => {
@@ -95,6 +105,13 @@ const TextField: React.FC<TextFieldProps> = ({
         }
     };
 
+    const getSecureTextEntry = () => {
+        if (type === 'password') {
+            return !isPasswordVisible;
+        }
+        return textInputProps.secureTextEntry || false;
+    };
+
     return (
         <View>
             {label && (
@@ -103,23 +120,32 @@ const TextField: React.FC<TextFieldProps> = ({
                 </ThemedText>
             )}
             <View style={getContainerStyle()}>
-                <TextInput
-                    style={[
-                        styles.textInput,
-                        variant === 'filled' && styles.filledInput,
-                        multiline && { ...styles.multilineInput, height: multilineHeight },
-                        { color: textColor },
-                    ]}
-                    value={value}
-                    onChangeText={onChangeText}
-                    onFocus={handleFocus}
-                    onBlur={handleBlur}
-                    placeholder={placeholder}
-                    placeholderTextColor={dividerColor}
-                    multiline={multiline}
-                    numberOfLines={numberOfLines}
-                    {...textInputProps}
-                />
+                <View style={styles.inputContainer}>
+                    <TextInput
+                        style={[
+                            styles.textInput,
+                            variant === 'filled' && styles.filledInput,
+                            multiline && { ...styles.multilineInput, height: multilineHeight },
+                            { color: textColor },
+                        ]}
+                        value={value}
+                        onChangeText={onChangeText}
+                        onFocus={handleFocus}
+                        onBlur={handleBlur}
+                        placeholder={placeholder}
+                        placeholderTextColor={dividerColor}
+                        multiline={multiline}
+                        numberOfLines={numberOfLines}
+                        returnKeyType="done"
+                        secureTextEntry={getSecureTextEntry()}
+                        {...textInputProps}
+                    />
+                    {type === 'password' && (
+                        <HapticTab onPress={togglePasswordVisibility}>
+                            <IconSymbol name={isPasswordVisible ? 'eye' : 'eye.slash'} size={28} color={textColor} />
+                        </HapticTab>
+                    )}
+                </View>
             </View>
 
             {(helperText || (error && errorText)) && (
@@ -141,6 +167,7 @@ const styles = StyleSheet.create({
     container: {
         position: 'relative',
         minHeight: 54,
+        height: 54,
         justifyContent: 'center',
         marginTop: 8,
     },
@@ -157,6 +184,10 @@ const styles = StyleSheet.create({
         paddingBottom: 8,
         borderBottomWidth: 1,
     },
+    inputContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
     textInput: {
         fontSize: 16,
         paddingVertical: 0,
@@ -164,6 +195,7 @@ const styles = StyleSheet.create({
         margin: 0,
         color: '#fff',
         minHeight: 24,
+        flex: 1,
     },
     filledInput: {
         paddingTop: 4,
