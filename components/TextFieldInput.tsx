@@ -1,7 +1,7 @@
 import { buttonColors } from '@/constants/Colors';
 import { useThemeColor } from '@/hooks/useThemeColor';
 import React, { useState } from 'react';
-import { StyleSheet, Text, TextInput, TextInputProps, View } from 'react-native';
+import { StyleSheet, TextInput, TextInputProps, View } from 'react-native';
 import { HapticTab } from './HapticTab';
 import { ThemedText } from './ThemedText';
 import { IconSymbol } from './ui/IconSymbol';
@@ -9,8 +9,6 @@ import { IconSymbol } from './ui/IconSymbol';
 type ColorScheme = {
     border: string;
     borderFocused: string;
-    label: string;
-    labelFocused: string;
 };
 
 type TextFieldProps = TextInputProps & {
@@ -65,18 +63,14 @@ const TextField: React.FC<TextFieldProps> = ({
     const getColors = (): ColorScheme => {
         if (error) {
             return {
-                border: '#f44336',
-                borderFocused: '#f44336',
-                label: '#f44336',
-                labelFocused: '#f44336',
+                border: buttonColors.error.main,
+                borderFocused: buttonColors.error.main,
             };
         }
 
         return {
             border: dividerColor,
             borderFocused: buttonColors[color].main,
-            label: textColor,
-            labelFocused: buttonColors[color].main,
         };
     };
 
@@ -149,15 +143,9 @@ const TextField: React.FC<TextFieldProps> = ({
             </View>
 
             {(helperText || (error && errorText)) && (
-                <Text
-                    style={[
-                        styles.helperText,
-                        error && styles.errorText,
-                        { color: error ? '#f44336' : 'rgba(255, 255, 255, 0.6)' },
-                    ]}
-                >
-                    {error && errorText ? errorText : helperText}
-                </Text>
+                <ThemedText style={{ color: colors.border, marginTop: 4 }} type="caption">
+                    {helperText || errorText}
+                </ThemedText>
             )}
         </View>
     );

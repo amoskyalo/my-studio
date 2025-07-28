@@ -1,6 +1,6 @@
 import { buttonColors } from '@/constants/Colors';
 import { useThemeColor } from '@/hooks/useThemeColor';
-import { Animated, Pressable, PressableProps, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Animated, Pressable, PressableProps, StyleSheet, View } from 'react-native';
 import { ThemedText } from './ThemedText';
 
 type ButtonProps = PressableProps & {
@@ -10,6 +10,7 @@ type ButtonProps = PressableProps & {
     startIcon?: React.ReactNode;
     buttonHeight?: number;
     size?: 'small' | 'medium' | 'large';
+    loading?: boolean;
 };
 
 export default function Button(props: Readonly<ButtonProps>) {
@@ -20,12 +21,14 @@ export default function Button(props: Readonly<ButtonProps>) {
         variant = 'contained',
         startIcon,
         size = 'large',
+        loading = false,
         ...rest
     } = props;
     const animatedValue = new Animated.Value(0);
     const secondaryColor = useThemeColor({}, 'textSecondary');
+    const textColor = useThemeColor({}, 'text');
 
-    const height = size === 'small' ? 28 : size === 'medium' ? 32 : 54;
+    const height = size === 'small' ? 32 : size === 'medium' ? 40 : 54;
 
     const handlePressIn = () => {
         Animated.timing(animatedValue, {
@@ -47,7 +50,7 @@ export default function Button(props: Readonly<ButtonProps>) {
         const baseStyle = [
             styles.buttonContainer,
             {
-                borderRadius: size === 'small' || size === 'medium' ? 4 : 6,
+                borderRadius: size === 'small' ? 4 : 6,
                 minHeight: buttonHeight ?? height,
                 height: buttonHeight ?? height,
             },
@@ -112,7 +115,7 @@ export default function Button(props: Readonly<ButtonProps>) {
                         type={size === 'small' ? 'caption' : size === 'medium' ? 'body2' : 'body1'}
                         style={[getTextStyle(), { fontWeight: '600' }]}
                     >
-                        {children}
+                        {loading ? <ActivityIndicator size="small" color={textColor} /> : children}
                     </ThemedText>
                 </View>
             </Animated.View>

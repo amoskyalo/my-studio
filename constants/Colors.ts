@@ -12,6 +12,12 @@ export const buttonColors = {
         light: '#ff9800',
         dark: '#e65100',
     },
+    error: {
+        main: '#B00020',
+    },
+    success: {
+        main: '#2e7d32',
+    },
 };
 
 export const Colors = {

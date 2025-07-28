@@ -21,6 +21,8 @@ const MAPPING = {
     'chevron.down': 'keyboard-arrow-down',
     'arrow.left': 'keyboard-backspace',
     'eye.slash': 'visibility-off',
+    'exclamationmark.circle': 'error-outline',
+    'checkmark.circle': 'check-circle-outline',
     tag: 'sell',
     gear: 'settings',
     plus: 'add',

@@ -1,99 +1,161 @@
 import Button from '@/components/Button';
 import { ExternalLink } from '@/components/ExternalLink';
+import { snackbarToast } from '@/components/SnackBar';
 import SocialLoginButtons from '@/components/SocialLoginButtons';
 import TextField from '@/components/TextFieldInput';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
+import { useSession } from '@/context/authcontext';
+import { USER_AUTH } from '@/graphql/identity';
 import { useThemeColor } from '@/hooks/useThemeColor';
+import { APIResponse } from '@/types/api';
+import { useMutation } from '@apollo/client';
 import { Checkbox } from 'expo-checkbox';
 import Constants from 'expo-constants';
-import { Link } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
+import { Formik } from 'formik';
 import { KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
+import { object, string } from 'yup';
 
 export default function LoginScreen() {
     const dividerColor = useThemeColor({}, 'divider');
+    const { signIn } = useSession();
+    const router = useRouter();
+
+    const [handleAuth, { loading }] = useMutation<APIResponse<any, any>>(USER_AUTH);
+
+    const handleSubmit = (values: { email: string; password: string }) => {
+        handleAuth({
+            variables: {
+                input: {
+                    email: values.email,
+                    password: values.password,
+                },
+                type: 'LOGIN',
+            },
+            onCompleted: (data) => {
+                const response = data.response;
+
+                if (response.success) {
+                    const token = response.loginData.token;
+                    signIn(token);
+                    router.push('/(tabs)');
+                } else if (response.error) {
+                    snackbarToast.error(response.error.message, 'top');
+                }
+            },
+        });
+    };
+
+    const validationSchema = object().shape({
+        email: string().email('Invalid email address').required('Email address is required'),
+        password: string().required('Password is required'),
+    });
 
     return (
-        <ThemedView style={{ flex: 1 }}>
-            <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-                <View>
-                    <ThemedText type="title" style={{ textAlign: 'center' }}>
-                        Welcome back!
-                    </ThemedText>
-                    <ThemedText type="body1" style={{ opacity: 0.8, textAlign: 'center' }}>
-                        Happy to see you again, please login to continue
-                    </ThemedText>
-                </View>
-
-                <View style={{ gap: 8 }}>
-                    <View style={styles.inputsWrapper}>
-                        <TextField
-                            placeholder="Enter your email address"
-                            label="Email Address"
-                            keyboardType="email-address"
-                        />
-                        <TextField placeholder="Enter your password" label="Password" type="password" />
-                    </View>
-
-                    <View style={styles.sessionRow}>
-                        <View style={styles.checkboxRow}>
-                            <Checkbox value={true} color="#ed6c02" style={{ height: 16, width: 16 }} />
-                            <ThemedText type="body2" style={{ opacity: 0.8 }}>
-                                Remember me
+        <Formik initialValues={{ email: '', password: '' }} onSubmit={handleSubmit} validationSchema={validationSchema}>
+            {({ handleChange, handleSubmit, handleBlur, values, errors, touched }) => {
+                return (
+                    <ThemedView style={styles.container}>
+                        <View>
+                            <ThemedText type="title" style={{ textAlign: 'center' }}>
+                                Welcome back!
+                            </ThemedText>
+                            <ThemedText type="body1" style={{ opacity: 0.8, textAlign: 'center' }}>
+                                Happy to see you again, please login to continue
                             </ThemedText>
                         </View>
-                        <Link href={{ pathname: '/auth/request-password-reset' as any }}>
-                            <ThemedText type="body2" style={{ opacity: 0.8, color: '#ed6c02' }}>
-                                Forgot Password?
+
+                        <View style={{ gap: 8 }}>
+                            <KeyboardAvoidingView
+                                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                                style={styles.inputsWrapper}
+                            >
+                                <TextField
+                                    placeholder="Enter your email address"
+                                    label="Email Address"
+                                    keyboardType="email-address"
+                                    value={values.email}
+                                    onChangeText={handleChange('email')}
+                                    onBlur={handleBlur('email')}
+                                    error={touched.email && !!errors.email}
+                                    errorText={errors.email}
+                                />
+                                <TextField
+                                    placeholder="Enter your password"
+                                    label="Password"
+                                    type="password"
+                                    value={values.password}
+                                    onChangeText={handleChange('password')}
+                                    onBlur={handleBlur('password')}
+                                    error={touched.password && !!errors.password}
+                                    errorText={errors.password}
+                                />
+                            </KeyboardAvoidingView>
+
+                            <View style={styles.sessionRow}>
+                                <View style={styles.checkboxRow}>
+                                    <Checkbox value={true} color="#ed6c02" style={{ height: 16, width: 16 }} />
+                                    <ThemedText type="body2" style={{ opacity: 0.8 }}>
+                                        Remember me
+                                    </ThemedText>
+                                </View>
+                                <Link href={{ pathname: '/auth/request-password-reset' as any }}>
+                                    <ThemedText type="body2" style={{ opacity: 0.8, color: '#ed6c02' }}>
+                                        Forgot Password?
+                                    </ThemedText>
+                                </Link>
+                            </View>
+                        </View>
+
+                        <Button disabled={loading} loading={loading} onPress={() => handleSubmit()}>
+                            Continue
+                        </Button>
+
+                        <View style={styles.signUpRow}>
+                            <ThemedText type="body1" style={{ opacity: 0.8 }}>
+                                Don&apos;t have an account?
                             </ThemedText>
-                        </Link>
-                    </View>
-                </View>
+                            <Link href={{ pathname: '/auth/sign-up' as any }}>
+                                <ThemedText type="body1" style={{ opacity: 0.8, color: '#ed6c02' }}>
+                                    Register
+                                </ThemedText>
+                            </Link>
+                        </View>
 
-                <Button>Continue</Button>
+                        <View style={styles.socialLoginRow}>
+                            <View style={{ height: 1, flex: 1, backgroundColor: dividerColor }} />
+                            <ThemedText type="body1" style={{ opacity: 0.8 }}>
+                                OR
+                            </ThemedText>
+                            <View style={{ height: 1, flex: 1, backgroundColor: dividerColor }} />
+                        </View>
 
-                <View style={styles.signUpRow}>
-                    <ThemedText type="body1" style={{ opacity: 0.8 }}>
-                        Don&apos;t have an account?
-                    </ThemedText>
-                    <Link href={{ pathname: '/auth/sign-up' as any }}>
-                        <ThemedText type="body1" style={{ opacity: 0.8, color: '#ed6c02' }}>
-                            Register
-                        </ThemedText>
-                    </Link>
-                </View>
+                        <SocialLoginButtons />
 
-                <View style={styles.socialLoginRow}>
-                    <View style={{ height: 1, flex: 1, backgroundColor: dividerColor }} />
-                    <ThemedText type="body1" style={{ opacity: 0.8 }}>
-                        OR
-                    </ThemedText>
-                    <View style={{ height: 1, flex: 1, backgroundColor: dividerColor }} />
-                </View>
-
-               <SocialLoginButtons />
-
-                <View style={styles.agreeRow}>
-                    <ThemedText style={{ opacity: 0.8, textAlign: 'center', lineHeight: 20 }} type="caption">
-                        By clicking continue, you agree to our{' '}
-                        <ThemedText style={{ color: '#ed6c02', lineHeight: 20 }} type="caption">
-                            <ExternalLink href="https://github.com/amoskyalo">User Agreement</ExternalLink>
-                        </ThemedText>{' '}
-                        and acknowledge that you understand and agree to our{' '}
-                        <ThemedText style={{ color: '#ed6c02', lineHeight: 20 }} type="caption">
-                            <ExternalLink href="https://github.com/amoskyalo">Privacy Policy</ExternalLink>
-                        </ThemedText>
-                    </ThemedText>
-                </View>
-            </KeyboardAvoidingView>
-        </ThemedView>
+                        <View style={styles.agreeRow}>
+                            <ThemedText style={{ opacity: 0.8, textAlign: 'center', lineHeight: 20 }} type="caption">
+                                By clicking continue, you agree to our{' '}
+                                <ThemedText style={{ color: '#ed6c02', lineHeight: 20 }} type="caption">
+                                    <ExternalLink href="https://github.com/amoskyalo">User Agreement</ExternalLink>
+                                </ThemedText>{' '}
+                                and acknowledge that you understand and agree to our{' '}
+                                <ThemedText style={{ color: '#ed6c02', lineHeight: 20 }} type="caption">
+                                    <ExternalLink href="https://github.com/amoskyalo">Privacy Policy</ExternalLink>
+                                </ThemedText>
+                            </ThemedText>
+                        </View>
+                    </ThemedView>
+                );
+            }}
+        </Formik>
     );
 }
 
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        paddingTop: Constants.statusBarHeight - 32,
+        paddingTop: Constants.statusBarHeight,
         paddingHorizontal: 16,
         gap: 32,
         justifyContent: 'center',

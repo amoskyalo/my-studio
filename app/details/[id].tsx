@@ -51,6 +51,7 @@ export default function DetailsScreen() {
                                 <Button
                                     variant="contained"
                                     color="secondary"
+                                    size='medium'
                                     startIcon={<IconSymbol name="heart" size={18} color="#fff" />}
                                 >
                                     Donate
@@ -60,6 +61,7 @@ export default function DetailsScreen() {
                                 <Button
                                     variant="outlined"
                                     color="secondary"
+                                    size='medium'
                                     startIcon={<IconSymbol name="eye" size={20} color={secondaryColor} />}
                                 >
                                     Watch {journey?.watches}

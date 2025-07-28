@@ -25,7 +25,7 @@ export function RootNavigator() {
                 <Stack.Screen name="auth/login" options={{ headerShown: false }} />
                 <Stack.Screen name="auth/sign-up" options={{ headerShown: false }} />
                 <Stack.Screen name="auth/request-password-reset" options={{ headerShown: false }} />
-                <Stack.Screen name="auth/[otp-type]" options={{ headerShown: false }} />
+                <Stack.Screen name="auth/otp-verify" options={{ headerShown: false }} />
                 <Stack.Screen name="auth/change-password" options={{ headerShown: false }} />
             </Stack.Protected>
 
