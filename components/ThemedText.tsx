@@ -37,6 +37,7 @@ const styles = StyleSheet.create({
     subtitle: {
         fontSize: 22,
         fontWeight: 'bold',
+        lineHeight: 20,
     },
     subtitle2: {
         fontSize: 18,

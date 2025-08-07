@@ -50,7 +50,8 @@ export default function Button(props: Readonly<ButtonProps>) {
         const baseStyle = [
             styles.buttonContainer,
             {
-                borderRadius: size === 'small' ? 4 : 6,
+                // borderRadius: size === 'small' ? 50 : 6,
+                borderRadius: 50,
                 minHeight: buttonHeight ?? height,
                 height: buttonHeight ?? height,
             },
@@ -125,7 +126,7 @@ export default function Button(props: Readonly<ButtonProps>) {
 
 const styles = StyleSheet.create({
     buttonContainer: {
-        paddingHorizontal: 8,
+        paddingHorizontal: 16,
         alignItems: 'center',
         justifyContent: 'center',
         flex: 1,
