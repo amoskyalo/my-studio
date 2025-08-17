@@ -31,7 +31,6 @@ export default function DetailsScreen() {
         bottomSheetRef.current?.close();
     };
 
-
     return (
         <ThemedScrollView style={styles.container}>
             <GestureHandlerRootView style={{ flex: 1 }}>
@@ -51,20 +50,21 @@ export default function DetailsScreen() {
                                 <Button
                                     variant="contained"
                                     color="secondary"
-                                    size='medium'
-                                    startIcon={<IconSymbol name="heart" size={18} color="#fff" />}
+                                    size="small"
+                                    startIcon={<IconSymbol name="eye" size={20} color="#fff" />}
                                 >
-                                    Donate
+                                    Watch {journey?.watches}
                                 </Button>
                             </View>
+
                             <View>
                                 <Button
                                     variant="outlined"
                                     color="secondary"
-                                    size='medium'
-                                    startIcon={<IconSymbol name="eye" size={20} color={secondaryColor} />}
+                                    size="small"
+                                    startIcon={<IconSymbol name="heart" size={18} color={secondaryColor} />}
                                 >
-                                    Watch {journey?.watches}
+                                    Donate
                                 </Button>
                             </View>
                         </View>
@@ -73,7 +73,7 @@ export default function DetailsScreen() {
                             onPress={() => setIsBottomSheetVisible(true)}
                             style={{ borderWidth: 4, borderColor: color, borderRadius: 25 }}
                         >
-                            <Image source={journey?.user.avatar} style={{ width: 38, height: 38, borderRadius: 25 }} />
+                            <Image source={journey?.user.avatar} style={{ width: 36, height: 36, borderRadius: 25 }} />
                         </HapticTab>
                     </View>
                 </View>

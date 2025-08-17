@@ -29,7 +29,7 @@ export default function MessagesUI() {
                     marginTop: 4,
                 }}
             >
-                <IconSymbol name="message.badge" size={32} color="#e65100" />
+                <IconSymbol name="message.badge" size={32} color="#e65100" iconLibrary="fontawesome5" />
             </View>
             <ThemedText type="subtitle2" style={{ color: secondaryColor }}>
                 Nothing to show here!

@@ -5,7 +5,7 @@ import { journeys } from '@/constants/data';
 import { useThemeColor } from '@/hooks/useThemeColor';
 import { Image } from 'expo-image';
 import { Link } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 export default function HomeScreen({ screen }: Readonly<{ screen: string }>) {
     const color = useThemeColor({}, 'text');
@@ -13,7 +13,9 @@ export default function HomeScreen({ screen }: Readonly<{ screen: string }>) {
     const secondaryColor = useThemeColor({}, 'textSecondary');
 
     return (
-        <ThemedScrollView style={[styles.container, { borderTopColor: dividerColor }]}>
+        <ThemedScrollView
+            style={[styles.container, { borderTopColor: dividerColor, marginBottom: Platform.OS === 'ios' ? 80 : 0 }]}
+        >
             <View style={{ paddingHorizontal: 16 }}>
                 {journeys.map((journey, index) => (
                     <View
@@ -83,7 +85,6 @@ const styles = StyleSheet.create({
     container: {
         borderTopWidth: 1,
         flex: 1,
-        marginBottom: 80,
     },
 
     flexRow: {

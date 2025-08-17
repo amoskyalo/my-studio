@@ -7,7 +7,7 @@ import { onError } from '@apollo/client/link/error';
 import { RetryLink } from '@apollo/client/link/retry';
 import * as SecureStore from 'expo-secure-store';
 
-const uri = 'https://6032c37f4a0f.ngrok-free.app/';
+const uri = 'https://a7c03d689b0d.ngrok-free.app/'; // TODO: Move to .env
 
 const retryLink = new RetryLink({
     delay: {

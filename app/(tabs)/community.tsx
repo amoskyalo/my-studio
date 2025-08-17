@@ -3,7 +3,7 @@ import { IconSymbol } from '@/components/ui/IconSymbol';
 import { useThemeColor } from '@/hooks/useThemeColor';
 import CommunityScreenUI from '@/screen_ui/community';
 import React from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { TabBar, TabBarProps, TabView } from 'react-native-tab-view';
 
 const routes = [
@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
 
     floatingButton: {
         position: 'absolute',
-        bottom: 100,
+        bottom: Platform.OS === 'ios' ? 100 : 10,
         right: 20,
         zIndex: 1,
         backgroundColor: '#e65100',

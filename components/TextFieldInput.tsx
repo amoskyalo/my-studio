@@ -113,8 +113,8 @@ const TextField: React.FC<TextFieldProps> = ({
                     {label}
                 </ThemedText>
             )}
-            <View style={getContainerStyle()}>
-                <View style={styles.inputContainer}>
+            <View style={[getContainerStyle(), { height: multiline ? multilineHeight : 48 }]}>
+                <View style={[styles.inputContainer, { paddingTop: multiline ? 24 : 0 }]}>
                     <TextInput
                         style={[
                             styles.textInput,
@@ -136,7 +136,7 @@ const TextField: React.FC<TextFieldProps> = ({
                     />
                     {type === 'password' && (
                         <HapticTab onPress={togglePasswordVisibility}>
-                            <IconSymbol name={isPasswordVisible ? 'eye' : 'eye.slash'} size={28} color={textColor} />
+                            <IconSymbol name={isPasswordVisible ? 'eye' : 'eye.slash'} size={24} color={textColor} />
                         </HapticTab>
                     )}
                 </View>
@@ -154,8 +154,8 @@ const TextField: React.FC<TextFieldProps> = ({
 const styles = StyleSheet.create({
     container: {
         position: 'relative',
-        minHeight: 54,
-        height: 54,
+        minHeight: 48,
+        height: 48,
         justifyContent: 'center',
         marginTop: 8,
     },

@@ -70,7 +70,7 @@ export default function NotificationsUI() {
                                 </View>
                                 {notification.type === 'product_post' && (
                                     <View style={[styles.flexRow, { justifyContent: 'flex-start' }]}>
-                                        <Button size="small">Click to view</Button>
+                                        <Button buttonHeight={30} size="small">Click to view</Button>
                                     </View>
                                 )}
                             </View>

@@ -1,7 +1,5 @@
 import Button from '@/components/Button';
-import { ExternalLink } from '@/components/ExternalLink';
 import { snackbarToast } from '@/components/SnackBar';
-import SocialLoginButtons from '@/components/SocialLoginButtons';
 import TextField from '@/components/TextFieldInput';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
@@ -123,7 +121,7 @@ export default function LoginScreen() {
                             </Link>
                         </View>
 
-                        <View style={styles.socialLoginRow}>
+                        {/* <View style={styles.socialLoginRow}>
                             <View style={{ height: 1, flex: 1, backgroundColor: dividerColor }} />
                             <ThemedText type="body1" style={{ opacity: 0.8 }}>
                                 OR
@@ -131,9 +129,9 @@ export default function LoginScreen() {
                             <View style={{ height: 1, flex: 1, backgroundColor: dividerColor }} />
                         </View>
 
-                        <SocialLoginButtons />
+                        <SocialLoginButtons /> */}
 
-                        <View style={styles.agreeRow}>
+                        {/* <View style={styles.agreeRow}>
                             <ThemedText style={{ opacity: 0.8, textAlign: 'center', lineHeight: 20 }} type="caption">
                                 By clicking continue, you agree to our{' '}
                                 <ThemedText style={{ color: '#ed6c02', lineHeight: 20 }} type="caption">
@@ -144,7 +142,7 @@ export default function LoginScreen() {
                                     <ExternalLink href="https://github.com/amoskyalo">Privacy Policy</ExternalLink>
                                 </ThemedText>
                             </ThemedText>
-                        </View>
+                        </View> */}
                     </ThemedView>
                 );
             }}

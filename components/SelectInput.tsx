@@ -181,7 +181,7 @@ const SelectField: React.FC<SelectFieldProps> = ({
 const styles = StyleSheet.create({
     container: {
         position: 'relative',
-        minHeight: 54,
+        minHeight: 48,
         justifyContent: 'center',
         marginTop: 8,
     },

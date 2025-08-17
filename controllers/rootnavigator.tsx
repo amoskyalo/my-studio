@@ -1,9 +1,12 @@
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { useSession } from '@/context/authcontext';
+import { useThemeColor } from '@/hooks/useThemeColor';
 import { Stack } from 'expo-router';
+import { Platform } from 'react-native';
 
 export function RootNavigator() {
     const { session } = useSession();
+    const color = useThemeColor({}, 'text');
 
     return (
         <Stack>
@@ -13,10 +16,17 @@ export function RootNavigator() {
                     name="details/[id]"
                     options={{
                         headerTitleStyle: {
-                            color: 'transparent',
+                            color: Platform.OS === 'ios' ? 'transparent' : color,
                         },
+                        headerTitle: 'Project',
                         headerBackTitle: 'Back',
-                        headerRight: () => <IconSymbol name="square.and.arrow.up" size={28} color="#2196F3" />,
+                        headerRight: () => (
+                            <IconSymbol
+                                name="square.and.arrow.up"
+                                size={Platform.OS === 'ios' ? 28 : 24}
+                                color="#2196F3"
+                            />
+                        ),
                     }}
                 />
             </Stack.Protected>

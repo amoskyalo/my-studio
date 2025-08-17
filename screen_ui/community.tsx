@@ -6,7 +6,7 @@ import { communityEngangements } from '@/constants/data';
 import { useThemeColor } from '@/hooks/useThemeColor';
 import { Image } from 'expo-image';
 import React from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { FlatList, Platform, StyleSheet, View } from 'react-native';
 
 export default function CommunityScreenUI({ screen }: Readonly<{ screen: string }>) {
     const dividerColor = useThemeColor({}, 'divider');
@@ -18,7 +18,9 @@ export default function CommunityScreenUI({ screen }: Readonly<{ screen: string 
     });
 
     return (
-        <ThemedScrollView style={[styles.container, { borderTopColor: dividerColor }]}>
+        <ThemedScrollView
+            style={[styles.container, { borderTopColor: dividerColor, marginBottom: Platform.OS === 'ios' ? 80 : 0 }]}
+        >
             {categoryData.map(({ user, content, engagements, hashtags, category, time }, index) => (
                 <View
                     key={index}
@@ -31,10 +33,7 @@ export default function CommunityScreenUI({ screen }: Readonly<{ screen: string 
                     ]}
                 >
                     <View style={styles.userDetails}>
-                        <Image
-                            source={user.avatar}
-                            style={{ width: 40, height: 40, borderRadius: 8, marginTop: 8 }}
-                        />
+                        <Image source={user.avatar} style={{ width: 40, height: 40, borderRadius: 8, marginTop: 8 }} />
                         <View style={{ gap: 3, flex: 1 }}>
                             <View
                                 style={{
@@ -99,12 +98,21 @@ export default function CommunityScreenUI({ screen }: Readonly<{ screen: string 
                                 <ThemedText type="body1">{engagements.likes}</ThemedText>
                             </HapticTab>
                             <HapticTab style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                                <IconSymbol name="message" size={20} color={color} />
+                                <IconSymbol
+                                    name="message.fill"
+                                    size={Platform.OS === 'ios' ? 20 : 18}
+                                    color={color}
+                                    iconLibrary="fontawesome5"
+                                />
                                 <ThemedText type="body1">{engagements.comments}</ThemedText>
                             </HapticTab>
                         </View>
                         <HapticTab>
-                            <IconSymbol name="square.and.arrow.up" size={22} color={color} />
+                            <IconSymbol
+                                name="square.and.arrow.up"
+                                size={Platform.OS === 'ios' ? 22 : 20}
+                                color={color}
+                            />
                         </HapticTab>
                     </View>
                 </View>
@@ -117,7 +125,6 @@ const styles = StyleSheet.create({
     container: {
         borderTopWidth: 1,
         flex: 1,
-        marginBottom: 80,
     },
     userDetails: {
         flexDirection: 'row',

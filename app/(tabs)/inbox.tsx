@@ -3,7 +3,7 @@ import { useThemeColor } from '@/hooks/useThemeColor';
 import MessagesUI from '@/screen_ui/messages';
 import NotificationsUI from '@/screen_ui/notifications';
 import React from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, useWindowDimensions } from 'react-native';
 import { TabBar, TabBarProps, TabView } from 'react-native-tab-view';
 
 const routes = [
@@ -69,23 +69,23 @@ export default function NotificationsScreen() {
                         fontWeight: '600',
                     },
                 }}
-                options={{
-                    messages: {
-                        badge: () => (
-                            <View
-                                style={{
-                                    backgroundColor: 'red',
-                                    width: 10,
-                                    height: 10,
-                                    borderRadius: 10,
-                                    position: 'absolute',
-                                    top: 10,
-                                    right: 30,
-                                }}
-                            />
-                        ),
-                    },
-                }}
+                // options={{
+                //     messages: {
+                //         badge: () => (
+                //             <View
+                //                 style={{
+                //                     backgroundColor: 'red',
+                //                     width: 10,
+                //                     height: 10,
+                //                     borderRadius: 10,
+                //                     position: 'absolute',
+                //                     top: 10,
+                //                     right: 30,
+                //                 }}
+                //             />
+                //         ),
+                //     },
+                // }}
             />
         </ThemedView>
     );

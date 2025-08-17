@@ -11,6 +11,7 @@ type ButtonProps = PressableProps & {
     buttonHeight?: number;
     size?: 'small' | 'medium' | 'large';
     loading?: boolean;
+    buttonPadding?: number;
 };
 
 export default function Button(props: Readonly<ButtonProps>) {
@@ -22,13 +23,14 @@ export default function Button(props: Readonly<ButtonProps>) {
         startIcon,
         size = 'large',
         loading = false,
+        buttonPadding = size === 'small' ? 16 : size === 'medium' ? 12 : 16,
         ...rest
     } = props;
     const animatedValue = new Animated.Value(0);
     const secondaryColor = useThemeColor({}, 'textSecondary');
     const textColor = useThemeColor({}, 'text');
 
-    const height = size === 'small' ? 32 : size === 'medium' ? 40 : 54;
+    const height = size === 'small' ? 38 : size === 'medium' ? 40 : 48;
 
     const handlePressIn = () => {
         Animated.timing(animatedValue, {
@@ -54,6 +56,7 @@ export default function Button(props: Readonly<ButtonProps>) {
                 borderRadius: 50,
                 minHeight: buttonHeight ?? height,
                 height: buttonHeight ?? height,
+                paddingHorizontal: buttonPadding,
             },
         ];
 
@@ -114,7 +117,7 @@ export default function Button(props: Readonly<ButtonProps>) {
                     {startIcon && <View style={[styles.iconContainer, getIconStyle()]}>{startIcon}</View>}
                     <ThemedText
                         type={size === 'small' ? 'caption' : size === 'medium' ? 'body2' : 'body1'}
-                        style={[getTextStyle(), { fontWeight: '600' }]}
+                        style={[getTextStyle(), { fontWeight: '500' }]}
                     >
                         {loading ? <ActivityIndicator size="small" color={textColor} /> : children}
                     </ThemedText>
@@ -126,7 +129,6 @@ export default function Button(props: Readonly<ButtonProps>) {
 
 const styles = StyleSheet.create({
     buttonContainer: {
-        paddingHorizontal: 16,
         alignItems: 'center',
         justifyContent: 'center',
         flex: 1,
