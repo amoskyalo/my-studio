@@ -6,7 +6,7 @@ export const USER_AUTH = gql`
             ... on LoginResponse {
                 success
                 message
-                loginData: data {
+                loginData: body {
                     token
                     refreshToken
                 }

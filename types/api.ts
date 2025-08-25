@@ -25,3 +25,29 @@ export type UserInterface = {
     isVerified: boolean;
     isActive: boolean;
 };
+
+export type ContentInterface = {
+    id: string;
+    title: string;
+    description: string;
+    coverImageUrl: string;
+    category: string;
+    milestones: {
+        id: string;
+        title: string;
+        description: string;
+        mediaUrls: string[];
+        items: {
+            id: string;
+            itemName: string;
+            storeName: string;
+            storeLink: string;
+            createdAt: string;
+            updatedAt: string;
+        }[];
+    }[];
+    creator: UserInterface;
+    watchCount: number;
+    isWatching: boolean;
+    updatedAt: string;
+};

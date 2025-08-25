@@ -7,6 +7,7 @@ import { Platform } from 'react-native';
 export function RootNavigator() {
     const { session } = useSession();
     const color = useThemeColor({}, 'text');
+    const backgroundColor = useThemeColor({}, 'background');
 
     return (
         <Stack>
@@ -18,13 +19,16 @@ export function RootNavigator() {
                         headerTitleStyle: {
                             color: Platform.OS === 'ios' ? 'transparent' : color,
                         },
-                        headerTitle: 'Project',
+                        headerStyle: {
+                            backgroundColor: backgroundColor,
+                        },
                         headerBackTitle: 'Back',
+                        headerShadowVisible: false,
                         headerRight: () => (
                             <IconSymbol
                                 name="square.and.arrow.up"
                                 size={Platform.OS === 'ios' ? 28 : 24}
-                                color="#2196F3"
+                                color={color}
                             />
                         ),
                     }}

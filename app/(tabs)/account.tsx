@@ -40,16 +40,24 @@ export default function AccountScreen() {
                         </View>
                     </View>
                 </View>
-                <Button size="small">Edit profile</Button>
+                <Button
+                    size="small"
+                    onPress={() => {
+                        console.log('Hey');
+                        // signOut();
+                    }}
+                >
+                    Edit profile
+                </Button>
             </View>
 
-            <View style={{paddingHorizontal: 16}}>
+            <View style={{ paddingHorizontal: 16 }}>
                 <ThemedText type="subtitle">{profile?.firstName + ' ' + profile?.lastName}</ThemedText>
-                <ThemedText type="body1" style={{opacity: 0.8}}>{profile?.bio}</ThemedText>
+                <ThemedText type="body1" style={{ opacity: 0.8 }}>
+                    {profile?.bio}
+                </ThemedText>
 
-                <View>
-                    {/* Links icon */}
-                </View>
+                <View>{/* Links icon */}</View>
             </View>
             {/* <Button onPress={() => signOut()}>Logout</Button> */}
         </ParallaxScrollView>

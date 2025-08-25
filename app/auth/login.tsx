@@ -54,74 +54,72 @@ export default function LoginScreen() {
         <Formik initialValues={{ email: '', password: '' }} onSubmit={handleSubmit} validationSchema={validationSchema}>
             {({ handleChange, handleSubmit, handleBlur, values, errors, touched }) => {
                 return (
-                    <ThemedView style={styles.container}>
-                        <View>
-                            <ThemedText type="title" style={{ textAlign: 'center' }}>
-                                Welcome back!
-                            </ThemedText>
-                            <ThemedText type="body1" style={{ opacity: 0.8, textAlign: 'center' }}>
-                                Happy to see you again, please login to continue
-                            </ThemedText>
-                        </View>
+                    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
+                        <ThemedView style={styles.container}>
+                            <View>
+                                <ThemedText type="title" style={{ textAlign: 'center' }}>
+                                    Welcome back!
+                                </ThemedText>
+                                <ThemedText type="body1" style={{ opacity: 0.8, textAlign: 'center' }}>
+                                    Happy to see you again, please login to continue
+                                </ThemedText>
+                            </View>
 
-                        <View style={{ gap: 8 }}>
-                            <KeyboardAvoidingView
-                                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-                                style={styles.inputsWrapper}
-                            >
-                                <TextField
-                                    placeholder="Enter your email address"
-                                    label="Email Address"
-                                    keyboardType="email-address"
-                                    value={values.email}
-                                    onChangeText={handleChange('email')}
-                                    onBlur={handleBlur('email')}
-                                    error={touched.email && !!errors.email}
-                                    errorText={errors.email}
-                                />
-                                <TextField
-                                    placeholder="Enter your password"
-                                    label="Password"
-                                    type="password"
-                                    value={values.password}
-                                    onChangeText={handleChange('password')}
-                                    onBlur={handleBlur('password')}
-                                    error={touched.password && !!errors.password}
-                                    errorText={errors.password}
-                                />
-                            </KeyboardAvoidingView>
-
-                            <View style={styles.sessionRow}>
-                                <View style={styles.checkboxRow}>
-                                    <Checkbox value={true} color="#ed6c02" style={{ height: 16, width: 16 }} />
-                                    <ThemedText type="body2" style={{ opacity: 0.8 }}>
-                                        Remember me
-                                    </ThemedText>
+                            <View style={{ gap: 8 }}>
+                                <View style={styles.inputsWrapper}>
+                                    <TextField
+                                        placeholder="Enter your email address"
+                                        label="Email Address"
+                                        keyboardType="email-address"
+                                        value={values.email}
+                                        onChangeText={handleChange('email')}
+                                        onBlur={handleBlur('email')}
+                                        error={touched.email && !!errors.email}
+                                        errorText={errors.email}
+                                    />
+                                    <TextField
+                                        placeholder="Enter your password"
+                                        label="Password"
+                                        type="password"
+                                        value={values.password}
+                                        onChangeText={handleChange('password')}
+                                        onBlur={handleBlur('password')}
+                                        error={touched.password && !!errors.password}
+                                        errorText={errors.password}
+                                    />
                                 </View>
-                                <Link href={{ pathname: '/auth/request-password-reset' as any }}>
-                                    <ThemedText type="body2" style={{ opacity: 0.8, color: '#ed6c02' }}>
-                                        Forgot Password?
+
+                                <View style={styles.sessionRow}>
+                                    <View style={styles.checkboxRow}>
+                                        <Checkbox value={true} color="#ed6c02" style={{ height: 16, width: 16 }} />
+                                        <ThemedText type="body2" style={{ opacity: 0.8 }}>
+                                            Remember me
+                                        </ThemedText>
+                                    </View>
+                                    <Link href={{ pathname: '/auth/request-password-reset' as any }}>
+                                        <ThemedText type="body2" style={{ opacity: 0.8, color: '#ed6c02' }}>
+                                            Forgot Password?
+                                        </ThemedText>
+                                    </Link>
+                                </View>
+                            </View>
+
+                            <Button disabled={loading} loading={loading} onPress={() => handleSubmit()}>
+                                Continue
+                            </Button>
+
+                            <View style={styles.signUpRow}>
+                                <ThemedText type="body1" style={{ opacity: 0.8 }}>
+                                    Don&apos;t have an account?
+                                </ThemedText>
+                                <Link href={{ pathname: '/auth/sign-up' as any }}>
+                                    <ThemedText type="body1" style={{ opacity: 0.8, color: '#ed6c02' }}>
+                                        Register
                                     </ThemedText>
                                 </Link>
                             </View>
-                        </View>
 
-                        <Button disabled={loading} loading={loading} onPress={() => handleSubmit()}>
-                            Continue
-                        </Button>
-
-                        <View style={styles.signUpRow}>
-                            <ThemedText type="body1" style={{ opacity: 0.8 }}>
-                                Don&apos;t have an account?
-                            </ThemedText>
-                            <Link href={{ pathname: '/auth/sign-up' as any }}>
-                                <ThemedText type="body1" style={{ opacity: 0.8, color: '#ed6c02' }}>
-                                    Register
-                                </ThemedText>
-                            </Link>
-                        </View>
-
-                        {/* <View style={styles.socialLoginRow}>
+                            {/* <View style={styles.socialLoginRow}>
                             <View style={{ height: 1, flex: 1, backgroundColor: dividerColor }} />
                             <ThemedText type="body1" style={{ opacity: 0.8 }}>
                                 OR
@@ -131,7 +129,7 @@ export default function LoginScreen() {
 
                         <SocialLoginButtons /> */}
 
-                        {/* <View style={styles.agreeRow}>
+                            {/* <View style={styles.agreeRow}>
                             <ThemedText style={{ opacity: 0.8, textAlign: 'center', lineHeight: 20 }} type="caption">
                                 By clicking continue, you agree to our{' '}
                                 <ThemedText style={{ color: '#ed6c02', lineHeight: 20 }} type="caption">
@@ -143,7 +141,8 @@ export default function LoginScreen() {
                                 </ThemedText>
                             </ThemedText>
                         </View> */}
-                    </ThemedView>
+                        </ThemedView>
+                    </KeyboardAvoidingView>
                 );
             }}
         </Formik>

@@ -5,17 +5,22 @@ import { ThemedScrollView } from '@/components/ThemedScrollView';
 import { ThemedText } from '@/components/ThemedText';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { journeys } from '@/constants/data';
+import { GET_CONTENT_DETAILS } from '@/graphql/content';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { useThemeColor } from '@/hooks/useThemeColor';
+import { APIResponse, ContentInterface } from '@/types/api';
+import { useQuery } from '@apollo/client';
 import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
 import { Image } from 'expo-image';
-import { useLocalSearchParams } from 'expo-router';
-import { useRef, useState } from 'react';
+import { useLocalSearchParams, useNavigation } from 'expo-router';
+import moment from 'moment';
+import { useEffect, useRef, useState } from 'react';
 import { FlatList, Modal, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 export default function DetailsScreen() {
     const { id } = useLocalSearchParams();
+    const navigation = useNavigation();
     const color = useThemeColor({}, 'divider');
     const secondaryColor = useThemeColor({}, 'textSecondary');
     const journey = journeys.find((journey) => journey.id === id);
@@ -31,18 +36,29 @@ export default function DetailsScreen() {
         bottomSheetRef.current?.close();
     };
 
+    const { data } = useQuery<APIResponse<ContentInterface, 'body'>>(GET_CONTENT_DETAILS, {
+        variables: {
+            input: {
+                id: id as string,
+            },
+        },
+    });
+
+    useEffect(() => {
+        if (data) {
+            navigation.setOptions({
+                headerTitle: data?.response.body.title,
+            });
+        }
+    }, [data, navigation]);
+
     return (
         <ThemedScrollView style={styles.container}>
             <GestureHandlerRootView style={{ flex: 1 }}>
                 <View style={[styles.header, { borderColor: color, borderBottomWidth: 1, paddingBottom: 16 }]}>
-                    <View>
-                        <ThemedText type="subtitle" style={{ fontSize: 20 }}>
-                            {journey?.title}
-                        </ThemedText>
-                        <ThemedText type="body1" style={{ opacity: 0.9, marginTop: 8 }}>
-                            {journey?.description}
-                        </ThemedText>
-                    </View>
+                    <ThemedText type="body1" style={{ opacity: 0.9 }}>
+                        {data?.response.body.description}
+                    </ThemedText>
 
                     <View style={[styles.flexRow, { marginTop: 16, justifyContent: 'space-between' }]}>
                         <View style={[styles.flexRow, { gap: 16 }]}>
@@ -53,7 +69,7 @@ export default function DetailsScreen() {
                                     size="small"
                                     startIcon={<IconSymbol name="eye" size={20} color="#fff" />}
                                 >
-                                    Watch {journey?.watches}
+                                    Watch {data?.response.body.watchCount}
                                 </Button>
                             </View>
 
@@ -73,21 +89,24 @@ export default function DetailsScreen() {
                             onPress={() => setIsBottomSheetVisible(true)}
                             style={{ borderWidth: 4, borderColor: color, borderRadius: 25 }}
                         >
-                            <Image source={journey?.user.avatar} style={{ width: 36, height: 36, borderRadius: 25 }} />
+                            <Image
+                                source={data?.response.body.creator.profilePictureUrl}
+                                style={{ width: 36, height: 36, borderRadius: 25 }}
+                            />
                         </HapticTab>
                     </View>
                 </View>
 
-                <View style={[styles.header, { display: 'flex', flexDirection: 'column', gap: 24 }]}>
-                    {journey?.progress.map(({ date, title, description, items }, index) => (
-                        <View style={{ paddingLeft: 24, position: 'relative' }} key={title}>
+                <View style={[styles.header, { display: 'flex', flexDirection: 'column', gap: 24, marginTop: 16 }]}>
+                    {data?.response.body.milestones.map(({ title, description, items }, index) => (
+                        <View style={{ paddingLeft: 30, position: 'relative' }} key={title}>
                             <ThemedText type="subtitle" style={{ fontWeight: 'semibold', fontSize: 18 }}>
                                 {title}
                             </ThemedText>
                             <View style={[styles.flexRow, { marginTop: 8, gap: 4 }]}>
                                 <IconSymbol name="calendar" size={16} color={secondaryColor} />
                                 <ThemedText type="caption" style={{ opacity: 0.9, color: secondaryColor }}>
-                                    {date}
+                                    {moment(items[0].createdAt).fromNow()}
                                 </ThemedText>
                             </View>
 
@@ -96,11 +115,11 @@ export default function DetailsScreen() {
                             </View>
 
                             <View style={{ marginTop: 8 }}>
-                                {items.map(({ name, link, store }) => (
-                                    <View key={name} style={[styles.flexRow, { justifyContent: 'space-between' }]}>
-                                        <ThemedText type="body2">{name}</ThemedText>
+                                {items.map(({ itemName, storeName, storeLink }) => (
+                                    <View key={itemName} style={[styles.flexRow, { justifyContent: 'space-between' }]}>
+                                        <ThemedText type="body2">{itemName}</ThemedText>
                                         <ThemedText type="link">
-                                            <ExternalLink href={link as any}>{store}</ExternalLink>
+                                            <ExternalLink href={storeLink as any}>{storeName}</ExternalLink>
                                         </ThemedText>
                                     </View>
                                 ))}
@@ -112,14 +131,14 @@ export default function DetailsScreen() {
                                 style={{
                                     marginTop: 10,
                                     gap: 10,
-                                    borderBottomWidth: index !== journey?.progress.length - 1 ? 0.5 : 0,
+                                    borderBottomWidth: index !== data?.response.body.milestones.length - 1 ? 0.5 : 0,
                                     borderBottomColor: color,
                                     paddingBottom: 24,
                                 }}
                                 data={items}
                                 renderItem={({ item }) => (
                                     <Image
-                                        source={item.image}
+                                        source="https://i.pinimg.com/736x/28/18/88/281888820f7e5303e7ffc8ab0cb18635.jpg"
                                         style={{ width: 100, height: 100, borderRadius: 6, marginRight: 10 }}
                                     />
                                 )}
@@ -127,11 +146,11 @@ export default function DetailsScreen() {
 
                             <View
                                 style={{
-                                    borderWidth: index !== journey?.progress.length - 1 ? 1 : 0,
+                                    borderWidth: index !== data?.response.body.milestones.length - 1 ? 1 : 0,
                                     borderColor: color,
                                     borderRadius: 2,
                                     position: 'absolute',
-                                    left: 0,
+                                    left: 6,
                                     top: 30,
                                     bottom: 0,
                                 }}
@@ -143,7 +162,7 @@ export default function DetailsScreen() {
                                         position: 'absolute',
                                         left: -9,
                                         top: -28,
-                                        borderRadius: 25,
+                                        borderRadius: 50,
                                         backgroundColor: index === 0 ? secondaryColor : 'transparent',
                                     }}
                                 />
@@ -207,8 +226,7 @@ const styles = StyleSheet.create({
     },
 
     header: {
-        marginTop: 16,
-        paddingHorizontal: 16,
+        paddingHorizontal: 18,
     },
 
     flexRow: {
