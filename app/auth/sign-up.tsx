@@ -1,7 +1,6 @@
 import Button from '@/components/Button';
 import { ExternalLink } from '@/components/ExternalLink';
 import { snackbarToast } from '@/components/SnackBar';
-import SocialLoginButtons from '@/components/SocialLoginButtons';
 import TextField from '@/components/TextFieldInput';
 import { ThemedScrollView } from '@/components/ThemedScrollView';
 import { ThemedText } from '@/components/ThemedText';
@@ -92,8 +91,8 @@ export default function SignUpScreen() {
                                     <View style={styles.nameInputsWrapper}>
                                         <View style={{ flex: 1 }}>
                                             <TextField
-                                                placeholder="Enter your first name"
-                                                label="First Name"
+                                                placeholder="Enter your full name"
+                                                label="Full Name"
                                                 value={values.firstName}
                                                 onChangeText={handleChange('firstName')}
                                                 onBlur={handleBlur('firstName')}
@@ -101,7 +100,7 @@ export default function SignUpScreen() {
                                                 errorText={errors.firstName}
                                             />
                                         </View>
-                                        <View style={{ flex: 1 }}>
+                                        {/* <View style={{ flex: 1 }}>
                                             <TextField
                                                 placeholder="Enter your last name"
                                                 label="Last Name"
@@ -111,7 +110,7 @@ export default function SignUpScreen() {
                                                 error={touched.lastName && !!errors.lastName}
                                                 errorText={errors.lastName}
                                             />
-                                        </View>
+                                        </View> */}
                                     </View>
                                     <TextField
                                         placeholder="Enter your email address"
@@ -153,7 +152,7 @@ export default function SignUpScreen() {
                                 </Link>
                             </View>
 
-                            <View style={styles.socialLoginRow}>
+                            {/* <View style={styles.socialLoginRow}>
                                 <View style={{ height: 1, flex: 1, backgroundColor: dividerColor }} />
                                 <ThemedText type="body1" style={{ opacity: 0.8 }}>
                                     OR
@@ -161,7 +160,7 @@ export default function SignUpScreen() {
                                 <View style={{ height: 1, flex: 1, backgroundColor: dividerColor }} />
                             </View>
 
-                            <SocialLoginButtons />
+                            <SocialLoginButtons /> */}
 
                             <View style={styles.agreeRow}>
                                 <ThemedText

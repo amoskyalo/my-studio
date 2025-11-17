@@ -109,7 +109,7 @@ const TextField: React.FC<TextFieldProps> = ({
     return (
         <View>
             {label && (
-                <ThemedText type="body1" style={{ fontWeight: 'semibold' }}>
+                <ThemedText type="body1" style={{ fontWeight: 'semibold', opacity: 0.8 }}>
                     {label}
                 </ThemedText>
             )}
@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
         marginTop: 8,
     },
     outlinedContainer: {
-        borderRadius: 8,
+        borderRadius: 50,
         paddingHorizontal: 12,
         paddingVertical: 8,
     },

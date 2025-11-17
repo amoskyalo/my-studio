@@ -57,7 +57,7 @@ export default function LoginScreen() {
                     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
                         <ThemedView style={styles.container}>
                             <View>
-                                <ThemedText type="title" style={{ textAlign: 'center' }}>
+                                <ThemedText type="title" style={{ textAlign: 'center', opacity: 0.8 }}>
                                     Welcome back!
                                 </ThemedText>
                                 <ThemedText type="body1" style={{ opacity: 0.8, textAlign: 'center' }}>
@@ -92,12 +92,12 @@ export default function LoginScreen() {
                                 <View style={styles.sessionRow}>
                                     <View style={styles.checkboxRow}>
                                         <Checkbox value={true} color="#ed6c02" style={{ height: 16, width: 16 }} />
-                                        <ThemedText type="body2" style={{ opacity: 0.8 }}>
+                                        <ThemedText type="body2" style={{ opacity: 0.7 }}>
                                             Remember me
                                         </ThemedText>
                                     </View>
                                     <Link href={{ pathname: '/auth/request-password-reset' as any }}>
-                                        <ThemedText type="body2" style={{ opacity: 0.8, color: '#ed6c02' }}>
+                                        <ThemedText type="body2" style={{ opacity: 0.7, color: '#ed6c02' }}>
                                             Forgot Password?
                                         </ThemedText>
                                     </Link>
@@ -109,11 +109,11 @@ export default function LoginScreen() {
                             </Button>
 
                             <View style={styles.signUpRow}>
-                                <ThemedText type="body1" style={{ opacity: 0.8 }}>
+                                <ThemedText type="body1" style={{ opacity: 0.7 }}>
                                     Don&apos;t have an account?
                                 </ThemedText>
                                 <Link href={{ pathname: '/auth/sign-up' as any }}>
-                                    <ThemedText type="body1" style={{ opacity: 0.8, color: '#ed6c02' }}>
+                                    <ThemedText type="body1" style={{ opacity: 0.7, color: '#ed6c02' }}>
                                         Register
                                     </ThemedText>
                                 </Link>

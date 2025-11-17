@@ -130,7 +130,7 @@ const SelectField: React.FC<SelectFieldProps> = ({
             {label && (
                 <ThemedText
                     type="body1"
-                    style={[{ fontWeight: 'semibold' }, { color: disabled ? colors.label : textColor }]}
+                    style={[{ fontWeight: 'semibold' }, { color: disabled ? colors.label : textColor, opacity: 0.5 }]}
                 >
                     {label}
                 </ThemedText>
@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
         marginTop: 8,
     },
     outlinedContainer: {
-        borderRadius: 6,
+        borderRadius: 50,
         paddingHorizontal: 12,
         paddingVertical: 8,
     },
