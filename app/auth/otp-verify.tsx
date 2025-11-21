@@ -5,10 +5,7 @@ import HeaderBack from '@/components/HeaderBack';
 import { snackbarToast } from '@/components/SnackBar';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
-import { OTP_VERIFY } from '@/graphql/identity';
 import { useThemeColor } from '@/hooks/useThemeColor';
-import { APIResponse } from '@/types/api';
-import { useMutation } from '@apollo/client';
 import Constants from 'expo-constants';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
@@ -22,8 +19,7 @@ export default function OtpScreen() {
     const [timer, setTimer] = useState(120);
     const [canResend, setCanResend] = useState(false);
     const [otp, setOtp] = useState('');
-
-    const [OTP, { loading }] = useMutation<APIResponse<any, any>>(OTP_VERIFY);
+    const [loading, setLoading] = useState(false);
 
     useEffect(() => {
         if (timer > 0) {
@@ -37,45 +33,30 @@ export default function OtpScreen() {
     }, [timer]);
 
     const handleOTP = (type: 'EMAIL_VERIFY' | 'PASSWORD_RESET_VERIFY' | 'RESEND_OTP') => {
-        function getVariables() {
-            switch (type) {
-                case 'PASSWORD_RESET_VERIFY':
-                case 'EMAIL_VERIFY':
-                    return {
-                        input: { otpCode: otp, email },
-                        type,
-                    };
-                case 'RESEND_OTP':
-                    return {
-                        input: { email },
-                        type,
-                    };
-            }
-        }
-
         if (type === 'RESEND_OTP') {
             setTimer(180);
             setCanResend(false);
+            snackbarToast.success('OTP code resent successfully!', 'top');
+            return;
         }
 
-        OTP({
-            variables: getVariables(),
-            onCompleted: (data) => {
-                const response = data.response;
+        setLoading(true);
 
-                if (response.success) {
-                    if (type === 'PASSWORD_RESET_VERIFY') {
-                        router.push('/auth/change-password' as any);
-                    } else if (type === 'EMAIL_VERIFY') {
-                        router.push('/auth/login' as any);
-                    } else {
-                        snackbarToast.success(response.message, 'top');
-                    }
-                } else if (response.error) {
-                    snackbarToast.error(response.error.message, 'top');
+        // Simulate API delay
+        setTimeout(() => {
+            // Accept any 6-digit OTP for demo
+            if (otp.length === 6) {
+                snackbarToast.success('OTP verified successfully!', 'top');
+                if (type === 'PASSWORD_RESET_VERIFY') {
+                    router.push('/auth/change-password' as any);
+                } else if (type === 'EMAIL_VERIFY') {
+                    router.push('/auth/login' as any);
                 }
-            },
-        });
+            } else {
+                snackbarToast.error('Please enter a valid 6-digit OTP', 'top');
+            }
+            setLoading(false);
+        }, 1000);
     };
 
     function getTitleAndSubtitle() {

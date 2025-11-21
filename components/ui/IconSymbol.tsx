@@ -35,6 +35,7 @@ const MATERIAL_MAPPING = {
     calendar: 'calendar-today',
     eye: 'visibility',
     magnifyingglass: 'search',
+    bookmark: 'bookmark-outline',
 } as MaterialIconMapping;
 
 const FONTAWESOME5_MAPPING = {

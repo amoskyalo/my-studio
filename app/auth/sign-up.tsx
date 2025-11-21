@@ -5,19 +5,18 @@ import TextField from '@/components/TextFieldInput';
 import { ThemedScrollView } from '@/components/ThemedScrollView';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
-import { USER_AUTH } from '@/graphql/identity';
 import { useThemeColor } from '@/hooks/useThemeColor';
-import { APIResponse } from '@/types/api';
-import { useMutation } from '@apollo/client';
 import Constants from 'expo-constants';
 import { Link, useRouter } from 'expo-router';
 import { Formik } from 'formik';
+import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
 import { object, string } from 'yup';
 
 export default function SignUpScreen() {
     const dividerColor = useThemeColor({}, 'divider');
     const router = useRouter();
+    const [loading, setLoading] = useState(false);
 
     const initialValues = {
         firstName: '',
@@ -26,30 +25,21 @@ export default function SignUpScreen() {
         password: '',
     };
 
-    const [handleAuth, { loading }] = useMutation<APIResponse<any, any>>(USER_AUTH);
-
     const handleRegister = (values: typeof initialValues) => {
-        handleAuth({
-            variables: {
-                input: values,
-                type: 'REGISTER',
-            },
-            onCompleted: (data) => {
-                const response = data.response;
+        setLoading(true);
 
-                if (response.success) {
-                    router.push({
-                        pathname: '/auth/otp-verify',
-                        params: {
-                            otpType: 'EMAIL_VERIFY',
-                            email: response.registerData,
-                        },
-                    });
-                } else if (response.error) {
-                    snackbarToast.error(response.error.message, 'top');
-                }
-            },
-        });
+        // Simulate API delay
+        setTimeout(() => {
+            snackbarToast.success('Account created successfully!', 'top');
+            router.push({
+                pathname: '/auth/otp-verify',
+                params: {
+                    otpType: 'EMAIL_VERIFY',
+                    email: values.email,
+                },
+            });
+            setLoading(false);
+        }, 1000);
     };
 
     const validationSchema = object().shape({

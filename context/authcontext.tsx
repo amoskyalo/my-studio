@@ -1,8 +1,7 @@
-import { GET_USER_PROFILE } from '@/graphql/identity';
+import { MOCK_USER } from '@/data/mockData';
 import { useStorageState } from '@/hooks/useStorageState';
-import { APIResponse, UserInterface } from '@/types/api';
+import { UserInterface } from '@/types/api';
 import { AuthContextType } from '@/types/context';
-import { useQuery } from '@apollo/client';
 import { createContext, type PropsWithChildren, use, useMemo } from 'react';
 
 const AuthContext = createContext<AuthContextType>({
@@ -25,9 +24,8 @@ export function useSession() {
 export function SessionProvider({ children }: Readonly<PropsWithChildren>) {
     const [[isLoading, session], setSession] = useStorageState('session');
 
-    const { data, loading } = useQuery<APIResponse<UserInterface, 'data'>>(GET_USER_PROFILE, {
-        skip: !session,
-    });
+    // Use mock user data when session exists
+    const profile: UserInterface | null = session ? MOCK_USER : null;
 
     const value = useMemo(() => {
         return {
@@ -38,10 +36,10 @@ export function SessionProvider({ children }: Readonly<PropsWithChildren>) {
                 setSession(null);
             },
             session,
-            isLoading: loading || isLoading,
-            profile: data?.response.data ?? null,
+            isLoading,
+            profile,
         };
-    }, [session, isLoading, data, loading]);
+    }, [session, isLoading, profile]);
 
     return <AuthContext value={value}>{children}</AuthContext>;
 }

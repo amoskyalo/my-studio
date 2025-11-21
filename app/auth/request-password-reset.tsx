@@ -4,45 +4,36 @@ import { snackbarToast } from '@/components/SnackBar';
 import TextField from '@/components/TextFieldInput';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
-import { OTP_VERIFY } from '@/graphql/identity';
-import { APIResponse } from '@/types/api';
-import { useMutation } from '@apollo/client';
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
 import { Formik } from 'formik';
+import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
 import { object, string } from 'yup';
 
 export default function RequestPasswordResetScreen() {
     const router = useRouter();
-    const [OTP, { loading }] = useMutation<APIResponse<any, any>>(OTP_VERIFY);
+    const [loading, setLoading] = useState(false);
 
     const validationSchema = object().shape({
         email: string().email('Invalid email address').required('Email address is required'),
     });
 
     const handleRequestPasswordReset = (values: { email: string }) => {
-        OTP({
-            variables: {
-                input: values,
-                type: 'PASSWORD_RESET_REQUEST',
-            },
-            onCompleted: (data) => {
-                const response = data.response;
+        setLoading(true);
 
-                if (response.success) {
-                    router.push({
-                        pathname: '/auth/otp-verify',
-                        params: {
-                            otpType: 'PASSWORD_RESET_VERIFY',
-                            email: values.email,
-                        },
-                    });
-                } else if (response.error) {
-                    snackbarToast.error(response.error.message, 'top');
-                }
-            },
-        });
+        // Simulate API delay
+        setTimeout(() => {
+            snackbarToast.success('Password reset code sent to your email!', 'top');
+            router.push({
+                pathname: '/auth/otp-verify',
+                params: {
+                    otpType: 'PASSWORD_RESET_VERIFY',
+                    email: values.email,
+                },
+            });
+            setLoading(false);
+        }, 1000);
     };
 
     return (

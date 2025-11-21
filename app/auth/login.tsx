@@ -4,14 +4,13 @@ import TextField from '@/components/TextFieldInput';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
 import { useSession } from '@/context/authcontext';
-import { USER_AUTH } from '@/graphql/identity';
+import { MOCK_CREDENTIALS, MOCK_LOGIN_RESPONSE } from '@/data/mockData';
 import { useThemeColor } from '@/hooks/useThemeColor';
-import { APIResponse } from '@/types/api';
-import { useMutation } from '@apollo/client';
 import { Checkbox } from 'expo-checkbox';
 import Constants from 'expo-constants';
 import { Link, useRouter } from 'expo-router';
 import { Formik } from 'formik';
+import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
 import { object, string } from 'yup';
 
@@ -19,30 +18,27 @@ export default function LoginScreen() {
     const dividerColor = useThemeColor({}, 'divider');
     const { signIn } = useSession();
     const router = useRouter();
-
-    const [handleAuth, { loading }] = useMutation<APIResponse<any, any>>(USER_AUTH);
+    const [loading, setLoading] = useState(false);
 
     const handleSubmit = (values: { email: string; password: string }) => {
-        handleAuth({
-            variables: {
-                input: {
-                    email: values.email,
-                    password: values.password,
-                },
-                type: 'LOGIN',
-            },
-            onCompleted: (data) => {
-                const response = data.response;
+        setLoading(true);
 
-                if (response.success) {
-                    const token = response.loginData.token;
-                    signIn(token);
-                    router.push('/(tabs)');
-                } else if (response.error) {
-                    snackbarToast.error(response.error.message, 'top');
-                }
-            },
-        });
+        // Simulate API delay
+        setTimeout(() => {
+            // Check if credentials match mock credentials
+            const isValidEmail = values.email === MOCK_CREDENTIALS.email;
+            const isValidPassword = values.password === MOCK_CREDENTIALS.password;
+
+            if (isValidEmail && isValidPassword) {
+                signIn(MOCK_LOGIN_RESPONSE.loginData.token);
+                snackbarToast.success('Login successful!', 'top');
+                router.push('/(tabs)');
+            } else {
+                snackbarToast.error('Invalid email or password. Use amoskyalo@gmail.com / demopass', 'top');
+            }
+
+            setLoading(false);
+        }, 1000);
     };
 
     const validationSchema = object().shape({
@@ -51,7 +47,11 @@ export default function LoginScreen() {
     });
 
     return (
-        <Formik initialValues={{ email: '', password: '' }} onSubmit={handleSubmit} validationSchema={validationSchema}>
+        <Formik
+            initialValues={{ email: MOCK_CREDENTIALS.email, password: MOCK_CREDENTIALS.password }}
+            onSubmit={handleSubmit}
+            validationSchema={validationSchema}
+        >
             {({ handleChange, handleSubmit, handleBlur, values, errors, touched }) => {
                 return (
                     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>

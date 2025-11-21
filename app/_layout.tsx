@@ -1,6 +1,6 @@
 import { SnackbarContainer } from '@/components/SnackBar';
-import ApolloClientProvider from '@/context/apollocontext';
 import { SessionProvider } from '@/context/authcontext';
+import { MockDataProvider } from '@/context/mockdatacontext';
 import { RootNavigator } from '@/controllers/rootnavigator';
 import { SplashScreenController } from '@/controllers/splash';
 import { useColorScheme } from '@/hooks/useColorScheme';
@@ -20,7 +20,7 @@ export default function RootLayout() {
     }
 
     return (
-        <ApolloClientProvider>
+        <MockDataProvider>
             <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
                 <SessionProvider>
                     <SplashScreenController />
@@ -29,6 +29,6 @@ export default function RootLayout() {
                 <StatusBar style="auto" />
                 <SnackbarContainer />
             </ThemeProvider>
-        </ApolloClientProvider>
+        </MockDataProvider>
     );
 }

@@ -5,11 +5,9 @@ import { ThemedScrollView } from '@/components/ThemedScrollView';
 import { ThemedText } from '@/components/ThemedText';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { journeys } from '@/constants/data';
-import { GET_CONTENT_DETAILS } from '@/graphql/content';
+import { useMockData } from '@/context/mockdatacontext';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { useThemeColor } from '@/hooks/useThemeColor';
-import { APIResponse, ContentInterface } from '@/types/api';
-import { useQuery } from '@apollo/client';
 import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
 import { Image } from 'expo-image';
 import { useLocalSearchParams, useNavigation } from 'expo-router';
@@ -36,18 +34,13 @@ export default function DetailsScreen() {
         bottomSheetRef.current?.close();
     };
 
-    const { data } = useQuery<APIResponse<ContentInterface, 'body'>>(GET_CONTENT_DETAILS, {
-        variables: {
-            input: {
-                id: id as string,
-            },
-        },
-    });
+    const { getContentById } = useMockData();
+    const data = getContentById(id as string);
 
     useEffect(() => {
         if (data) {
             navigation.setOptions({
-                headerTitle: data?.response.body.title,
+                headerTitle: data?.title,
             });
         }
     }, [data, navigation]);
@@ -57,7 +50,7 @@ export default function DetailsScreen() {
             <GestureHandlerRootView style={{ flex: 1 }}>
                 <View style={[styles.header, { borderColor: color, borderBottomWidth: 1, paddingBottom: 16 }]}>
                     <ThemedText type="body1" style={{ opacity: 0.9 }}>
-                        {data?.response.body.description}
+                        {data?.description}
                     </ThemedText>
 
                     <View style={[styles.flexRow, { marginTop: 16, justifyContent: 'space-between' }]}>
@@ -69,7 +62,7 @@ export default function DetailsScreen() {
                                     size="small"
                                     startIcon={<IconSymbol name="eye" size={20} color="#fff" />}
                                 >
-                                    Watch {data?.response.body.watchCount}
+                                    Watch {data?.watchCount}
                                 </Button>
                             </View>
 
@@ -90,7 +83,7 @@ export default function DetailsScreen() {
                             style={{ borderWidth: 4, borderColor: color, borderRadius: 25 }}
                         >
                             <Image
-                                source={data?.response.body.creator.profilePictureUrl}
+                                source={data?.creator.profilePictureUrl}
                                 style={{ width: 36, height: 36, borderRadius: 25 }}
                             />
                         </HapticTab>
@@ -98,7 +91,7 @@ export default function DetailsScreen() {
                 </View>
 
                 <View style={[styles.header, { display: 'flex', flexDirection: 'column', gap: 24, marginTop: 16 }]}>
-                    {data?.response.body.milestones.map(({ title, description, items }, index) => (
+                    {data?.milestones.map(({ title, description, items }, index) => (
                         <View style={{ paddingLeft: 30, position: 'relative' }} key={title}>
                             <ThemedText type="subtitle" style={{ fontWeight: 'semibold', fontSize: 18 }}>
                                 {title}
@@ -131,7 +124,7 @@ export default function DetailsScreen() {
                                 style={{
                                     marginTop: 10,
                                     gap: 10,
-                                    borderBottomWidth: index !== data?.response.body.milestones.length - 1 ? 0.5 : 0,
+                                    borderBottomWidth: index === data?.milestones.length - 1 ? 0 : 0.5,
                                     borderBottomColor: color,
                                     paddingBottom: 24,
                                 }}
@@ -146,7 +139,7 @@ export default function DetailsScreen() {
 
                             <View
                                 style={{
-                                    borderWidth: index !== data?.response.body.milestones.length - 1 ? 1 : 0,
+                                    borderWidth: index === data?.milestones.length - 1 ? 0 : 1,
                                     borderColor: color,
                                     borderRadius: 2,
                                     position: 'absolute',
